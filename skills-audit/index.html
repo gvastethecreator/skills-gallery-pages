@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skills Audit · The working collection</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;margin:0 auto;padding:5vw;max-width:1300px;font:18px/1.5 Georgia,serif}
+header,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:4px double #baa8d4;padding-bottom:16px}
+small,button,dt,output,select{font: bold 14px/1.4 monospace}small,dt{color:#ceb1ff;text-transform:uppercase;letter-spacing:.08em}
+h1{font:normal clamp(56px,10vw,144px)/1 Georgia;letter-spacing:-.07em;margin:.36em 0}i{color:#ceb1ff}
+main{display:grid;grid-template-columns:2fr 3fr;gap:5vw;margin:50px 0}nav{display:block}button,select{padding:14px;cursor:pointer;border:none;background:#ceb1ff;color:#111}nav button{text-align:left;background:none;color:#eee;border-top:1px solid #777;width:100%;display:flex;justify-content:space-between;gap:6px;padding:21px 10px}
+button[aria-pressed=true]{background:#ceb1ff;color:#111}article{position:relative;background:repeating-linear-gradient(#f0eadb 0 31px,#d6cebd 31px 32px);color:#261e1b;padding:7%;box-shadow:5px 6px #775794,10px 12px #baa8d4}
+article:before{content:"";position:absolute;right:8%;top:-14px;width:22px;height:55px;border:4px double #6a5179;border-radius:16px}
+h2{font:italic normal clamp(32px,4vw,56px)/1 Georgia;margin:0 0 24px}dt{color:#65467e}dd{margin:4px 0 18px}label{font-weight:bold}select{display:block;width:100%;margin-top:8px;background:#241c2b;color:white}footer{border-top:1px solid #777;padding-top:20px}
+:focus-visible{outline:3px solid #f69555;outline-offset:3px}
+@media(max-width:730px){main{grid-template-columns:1fr;gap:30px;margin:24px 0}nav button{padding:12px}article{padding-top:48px}}
+article{border-radius:2px 14px 2px 2px}nav button[aria-pressed=true]:before{content:'◆'}nav button span{margin-left:auto;font-size:13px}nav button{gap:12px}select{font-size:16px}nav button:focus-visible{outline-color:#fff}h1{margin-bottom:.15em}body>p{max-width:680px} @media(max-width:730px){nav button{min-height:48px}}
+</style>
+<header><small>Collection studies &nbsp; № 04</small> Fictional inventory</header>
+<h1>Skills <i>Audit</i></h1>
+<p>Four entries. One shared original. Which differences deserve to survive?</p>
+<main><nav aria-label="Collection"></nav><article id="card" aria-live="polite">
+<h2></h2><dl><dt>Origin</dt><dd></dd><dt>What it adds</dt><dd></dd><dt>Curator’s note</dt><dd></dd></dl>
+<label>Review decision<select><option>Undecided</option><option>Keep distinct</option><option>Group with original</option><option>Compare before merging</option><option>Verify currency</option></select></label>
+</article></main>
+<footer><output aria-live="polite"></output><button id="export">Save review notes ↓</button></footer>
+<p>Skills Audit traces ownership, checks for drift and asks what each skill teaches beyond general knowledge. These notes change nothing in your library.</p>
+<script>
+const cards=[
+['Ink limits','Original · Print desk','Sets a 240% ink ceiling for recycled stock. Includes a press test for dense shadows.','Keep the stock and threshold together. A generic print checklist loses both.'],
+['Ink limits II','Linked view · Print desk','Opens the same edition as Ink limits. No independent edits.','Count one original. Preserve the link so the second desk can still find it.'],
+['Night edition','Adapted from Ink limits','Adds a separate 220% limit for the overnight press and a drying test.','Compare both tests before any merge. A similar title can hide a real production constraint.'],
+['Paper guide','External edition · date unclear','Names three discontinued stocks in a current order checklist.','Verify replacements against a dated supplier catalog. Keep historical examples separate.']]
+const nav=document.querySelector('nav'),choice=document.querySelector('select'),notes=cards.map(()=>0)
+let current=0
+function show(i){
+ current=i
+ document.querySelector('h2').textContent=cards[i][0]
+ document.querySelectorAll('dd').forEach((el,j)=>el.textContent=cards[i][j+1])
+ choice.selectedIndex=notes[i]
+ Array.from(nav.children).forEach((el,j)=>{el.setAttribute('aria-pressed',i===j);el.lastChild.textContent=notes[j]?'Filed':'Open';el.setAttribute('aria-controls','card')})
+ document.querySelector('output').textContent=cards[i][0]+' · '+notes.filter(Boolean).length+' of 4 filed'
+}
+cards.forEach(([name],i)=>{const b=document.createElement('button');b.append('0'+(i+1)+'  '+name,document.createElement('span'));b.onclick=()=>show(i);nav.append(b)})
+choice.onchange=()=>{notes[current]=choice.selectedIndex;show(current)}
+document.querySelector('#export').onclick=()=>{
+ const a=document.createElement('a');a.download='collection-review.txt'
+ a.href='data:text/plain;charset=utf-8,'+encodeURIComponent('Fictional inventory\n\n'+cards.map((c,i)=>c.join('\n')+'\nDecision: '+choice.options[notes[i]].text).join('\n\n'));a.click()
+}
+show(0)
+</script></html>

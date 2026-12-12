@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site Go Live — Opening night</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#111;color:#eee;font:17px/1.5 Arial,sans-serif;max-width:1240px;padding:4vw}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;border-block:1px solid #555;padding:15px 0;font: bold 14px monospace;text-transform:uppercase}
+h1{font:900 clamp(42px,8.6vw,114px)/.94 Arial;letter-spacing:-.075em;margin:.55em 0 .22em;text-transform:uppercase}em,output{color:#ff8050}main{display:grid;grid-template-columns:1.18fr 1fr;gap:5vw;align-items:center;margin:3em 0}
+article{position:relative;isolation:isolate;overflow:hidden;background:#ff6429;color:#180e09;padding:7%;box-shadow:8px 8px #eee;transform:rotate(-2deg);margin:10px}
+article:before{content:"";position:absolute;width:100%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#17110e 0 4px,transparent 5px 11px);top:-20%;left:42%;z-index:-1}
+article strong{display:block;font:italic bold clamp(52px,9vw,120px)/.78 Georgia;letter-spacing:-.09em;margin:1em 0 .6em;text-shadow:3px 2px #ff6429}
+article span{background:#111;color:white;padding:7px;display:inline-block;font:bold 14px monospace}
+label{display:grid;grid-template-columns:auto 1fr;gap:14px;border-top:1px solid #555;padding:19px 0;cursor:pointer}input{width:24px;height:24px;accent-color:#ff8050}small{display:block;color:#bbb;font-size:15px;margin-top:5px}button{font:bold 16px Arial;border:0;padding:15px 20px;background:#ff8050;cursor:pointer}button+button{background:none;color:white;text-decoration:underline}:focus-visible{outline:3px solid white;outline-offset:4px}output{display:block;margin:1em 0;font-weight:bold}
+@media(max-width:760px){main{grid-template-columns:1fr}article strong{font-size:17vw}}
+article strong{color:#fff4da;text-shadow:3px 3px #111,-2px -2px #111;paint-order:stroke fill;-webkit-text-stroke:5px #111}article b{background:#ff6429;box-decoration-break:clone}article:before{left:50%;top:-28%}button{min-height:48px}section h2{font-size:32px;letter-spacing:-1px;margin:0 0 14px}header span{color:#ff996b} @media(max-width:760px){main{margin:24px 0;gap:38px}article{transform:none}h1{font-size:12vw}}
+</style>
+<header>Site Go Live <span>Launch rehearsal &nbsp; / &nbsp; 01</span></header>
+<h1>Before the <em>curtain.</em></h1>
+<p>Walk a public festival page before opening night. Change the draft and take the remaining risks with you.</p>
+<main>
+<article aria-label="Fictional festival preview"><span id="stage">PROOF ONLY</span><strong>Echo<br>Hours</strong><b>12 OCT &nbsp; / &nbsp; THE OLD MILL<br>Three sound films after dark.</b><p><span id="cta">Test schedule</span></p><b id="indexing">Search indexing off</b></article>
+<section><h2>Call sheet</h2>
+<label><input type="checkbox"><span>Remove proof banner<small>Keep rehearsal labels out of the public artwork.</small></span></label>
+<label><input type="checkbox"><span>Use the festival schedule<small>Replace the test calendar. Check the actual destination before launch.</small></span></label>
+<label><input type="checkbox"><span>Allow indexing<small>The festival wants search traffic. Remove the draft exclusion when ready.</small></span></label>
+<output aria-live="polite"></output>
+<button id="save">Download brief ↓</button><button id="reset">Reset</button>
+</section></main>
+<footer>Fictional draft only <span>No network checks or publishing</span></footer>
+<script>
+const boxes=[...document.querySelectorAll('input')],out=document.querySelector('output')
+function refresh(){
+ const [a,b,c]=boxes.map(x=>x.checked)
+ document.querySelector('#stage').textContent=a?'FESTIVAL EDITION':'PROOF ONLY'
+ document.querySelector('#cta').textContent=b?'Festival schedule':'Test schedule'
+ document.querySelector('#indexing').textContent=c?'Indexing allowed':'Search indexing off'
+ const n=boxes.filter(x=>!x.checked).length
+ out.textContent=(n?n+' open in this draft':'Draft edits complete')+' · HTTPS, redirects and live links still unverified.'
+}
+boxes.forEach(x=>x.onchange=refresh)
+document.querySelector('#reset').onclick=()=>{boxes.forEach(x=>x.checked=false);refresh()}
+document.querySelector('#save').onclick=()=>{
+ const text=['Echo Hours / fictional launch rehearsal',...boxes.map(x=>(x.checked?'Draft change: ':'Open: ')+x.nextElementSibling.firstChild.textContent),out.textContent,'Next: follow the public redirect to HTTPS, open the schedule and check a missing page returns 404.'].join('\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download='opening-night.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+refresh()
+</script></html>

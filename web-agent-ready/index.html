@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Agent Ready · The type press</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;margin:0 auto;padding:4vw;max-width:1260px;font:17px/1.55 system-ui,sans-serif}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+a,output{color:#ff98b8}header{font-weight:700}small{font: bold 14px monospace;letter-spacing:.06em;text-transform:uppercase}
+main{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:5vw 0}
+h1{font:900 clamp(52px,7.4vw,102px)/.94 system-ui;letter-spacing:-.07em;margin:0 0 .35em}
+h1 span{color:#ff98b8}figure{margin:0;border-radius:48% 48% 20px 20px;background:#272324;padding:7%;text-align:center}
+#paper{aspect-ratio:1;display:grid;place-items:center;background:#ff98b8;border-radius:50%;color:#241618;margin-bottom:28px;overflow:hidden}
+svg{width:100%;height:auto}input{width:100%;accent-color:#ff98b8;margin:18px 0;cursor:pointer}
+fieldset{margin:26px 0 0;border:1px solid #65575c;border-radius:20px;padding:20px;min-width:0}
+legend{padding:0 10px}select,button{font:inherit;font-weight:650;padding:12px 16px;border:none;border-radius:100px;cursor:pointer}
+select{background:#333;color:white;max-width:100%}button{background:#ff98b8;color:#111}output{display:block;font-size:16px;margin-top:16px;min-height:3.2em}
+footer{border-top:1px solid #65575c;padding:20px 0;font-size:15px}:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:36px 0}figure{max-width:460px;width:100%;margin:auto}}
+select{font-size:16px}input{height:44px;margin:4px 0}a{padding:12px 0}figure{box-shadow:inset 0 0 0 1px #554249}#paper{outline:1px dashed #ff98b8;outline-offset:7px}fieldset{background:#211a1c} @media(max-width:760px){h1{font-size:14vw}main{display:flex;flex-direction:column;gap:18px}section{display:contents}section p,section h1{margin:0;width:100%}figure{order:1}fieldset{order:2;width:100%;margin:0}output{min-height:0}}
+</style>
+<header>✳ &nbsp; Web Agent Ready <small>Local WebMCP simulation</small></header>
+<main>
+<section><h1>One print.<br><span>Two hands.</span></h1>
+<p>Set the number of petals on a print. A person can move the slider. An agent can request a count. Both use the same rule and update the same artwork.</p>
+<fieldset><legend><small>Tool · Set petal count</small></legend>
+<div class="line"><label for="request">Requested count</label><select id="request"><option>12</option><option>6</option><option>18</option><option>30</option></select>
+<button>Run simulation</button></div>
+<output aria-live="polite">Try 30 to see an invalid request. The print should stay as it is.</output>
+</fieldset></section>
+<figure>
+<div id="paper"><svg viewBox="-200 -200 400 400" role="img" aria-label="Radial flower print"><g fill="currentColor"></g><circle r="49" fill="#ff98b8"/><circle r="32" fill="currentColor"/><circle r="8" fill="#ff98b8"/></svg></div>
+<figcaption><div class="line"><label for="dial">Manual control</label><b></b></div>
+<input type="range" id="dial" min="4" max="20" value="8">
+<div class="line"><small>04 petals</small><small>20 petals</small></div></figcaption>
+</figure></main>
+<footer><div>Web Agent Ready designs and audits in-page tools.<br>This demo registers no browser tools and saves nothing.</div>
+<a href="https://github.com/gvastethecreator/agent-ready">Agent Ready pack ↗</a></footer>
+<script>
+const dial=document.querySelector('#dial'),group=document.querySelector('g'),statusLine=document.querySelector('output')
+function applyCount(n,source){
+ if(!Number.isInteger(n)||n<4||n>20){
+ statusLine.textContent='Rejected '+n+'. Choose 4–20 whole petals. Print unchanged at '+dial.value+'.';return
+ }
+ dial.value=n
+ group.replaceChildren()
+ for(let i=0;i<n;i++){
+ const petal=document.createElementNS('http://www.w3.org/2000/svg','path')
+ petal.setAttribute('d','M0 -20 Q-58 -129 0 -180 Q58 -129 0 -20')
+ petal.setAttribute('transform','rotate('+360*i/n+') scale('+Math.min(1,8/n)+' 1)')
+ group.append(petal)
+ }
+ document.querySelector('b').textContent=n+' petals'
+ document.querySelector('svg').setAttribute('aria-label','Flower print with '+n+' petals')
+ if(source)statusLine.textContent=source+' · Preview set to '+n+' petals. Only this page changed.'
+}
+dial.oninput=()=>applyCount(dial.valueAsNumber,'Manual')
+document.querySelector('button').onclick=()=>applyCount(Number(document.querySelector('select').value),'Simulated tool')
+applyCount(8)
+</script></html>
