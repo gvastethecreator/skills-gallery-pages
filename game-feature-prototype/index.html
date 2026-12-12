@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Game Feature Prototype • Moss Drift</title><link rel=icon href="./mark.svg">
+<style>
+body{margin:auto;max-width:1160px;padding:3vw;background:#111;color:#ddd;font:16px/1.5 monospace}
+header{color:#ddfa69;letter-spacing:.13em}h1{font:900 clamp(44px,10vw,140px)/1 system-ui;letter-spacing:-.08em;margin:18px 0;color:#ddfa69}
+svg{width:100%;background:radial-gradient(ellipse at 76% 80%,#525733,#211e26 68%);border-radius:22px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{flex:auto;font:bold 16px monospace;background:#ddfa69;border:0;border-radius:10px;min-height:52px;padding:10px;cursor:pointer}button:disabled{opacity:.55}button:nth-child(n+4){background:#e6b4ff}output{display:block;padding:13px 0;color:#ddfa69}pre{white-space:pre-wrap}#seed{transition:transform .35s ease-out}@media(prefers-reduced-motion:reduce){#seed{transition:none}}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:1;background:#504b51!important;color:#e6dfec}label{display:inline-flex;align-items:center;min-height:46px;gap:10px;cursor:pointer}#log{border-left:4px solid #e6b4ff;padding-left:18px;line-height:1.8}
+@media(max-width:600px){nav button{padding:7px;font-size:14px}nav button:nth-child(-n+3){flex:1 0 24%}nav button:nth-child(n+4){flex:1 0 37%}output{min-height:48px}h1{font-size:15vw}}
+button,select,input,label{-webkit-tap-highlight-color:rgba(180,155,126,.18);touch-action:manipulation}button:active:not(:disabled){filter:brightness(.87)}input{accent-color:#ddfa69}
+</style>
+<header>GAME FEATURE PROTOTYPE / FIELD TEST 01</header>
+<h1>Moss Drift</h1>
+Does extra drag help a seed land? Nudge it onto the pink bloom at 70–84 with speed ≤ 5. Stay inside 0–100. You have eight gusts.
+<svg viewBox="-52 0 1104 295" role=img aria-label="Seed above a moss bed with a pink landing zone">
+<defs><pattern id=moss width="74" height="80" patternUnits="userSpaceOnUse"><path fill="#949a56" d="M0 80V9Q18 0 25 38Q41 -17 54 27Q70 7 74 18V80"/><path d="M20 65L12 22M36 76L42 18M59 65L68 29" stroke="#46462d" stroke-width="6"/></pattern></defs>
+<path fill="#e6b4ff" d="M700 250V148Q714 126 735 170Q770 80 799 170Q821 125 840 148V250"/>
+<path fill="url(#moss)" d="M0 174H1000V295H0z"/>
+<path stroke="#fff" stroke-dasharray="2 18" stroke-width="10" d="M0 240H1000"/>
+<path fill="#17151b" d="M0 240H1000V295H0z"/><g font-family="monospace" font-size="39" fill="#fff" text-anchor="middle"><text x="18" y="281">0</text><text x="500" y="281">50</text><text x="958" y="281">100</text><text x="770" y="281" fill="#efcaff">70–84</text></g>
+<g id=seed fill="#ddfa69"><path d="M0 129Q-12 44 -60 55Q-44 8 0 76Q16 15 61 38Q54 66 8 80L4 129"/><ellipse cy="125" rx="17" ry="23"/></g></svg>
+<output id=state aria-live=polite></output>
+<nav><button>← West</button><button>Coast (C)</button><button>East →</button><button>Restart (R)</button><button>Switch physics</button></nav>
+<label><input type=checkbox id=drag style="width:24px;height:24px"> Extra drag · changing this resets play</label>
+<p>Each turn keeps 80% of speed (45% with drag), rounded to the nearest whole unit, then adds your gust of ±10 or zero. Compare stopping distance with the same inputs.</p>
+<pre id=log>Make a move to start a comparison.</pre><button id=report disabled>Save paired trial ↓</button>
+<script>
+const keys=[...document.querySelectorAll('nav button')]
+let moves=[]
+function run(heavy){
+ let x=12,v=0,n=0,result='Airborne'
+ for(const gust of moves){
+ v=Math.sign(v)*Math.round(Math.abs(v)*(heavy?.45:.8))+gust
+ x+=v;n++
+ if(x<0||x>100)result='Blown away'
+ else if(x>=70&&x<=84&&Math.abs(v)<=5)result='Rooted!'
+ else if(n===8)result='Out of gusts'
+ if(result!=='Airborne')break}
+ return {x,used:n,done:result!=='Airborne',line:(heavy?'Heavy':'Light')+' · '+result+' / position '+x+' / speed '+v+' / turn '+n}}
+function show(){
+ const trial=run(drag.checked)
+ seed.style.transform='translateX('+Math.min(990,Math.max(10,trial.x*10))+'px)'
+ state.textContent=trial.line
+ keys.slice(0,3).forEach(b=>b.disabled=trial.done)
+ report.disabled=keys[4].disabled=!moves.length
+ log.textContent='Gusts from 12 (target 70–84, speed ≤ 5)  '+moves.join('  ')+'\n'+run(false).line+'\n'+run(true).line}
+keys.forEach((b,i)=>b.onclick=()=>{
+ if(i<3)moves.push((i-1)*10)
+ else if(i===3)moves=[]
+ else drag.checked=!drag.checked
+ show()})
+drag.onchange=()=>keys[3].click()
+document.onkeydown=e=>{const i=['ArrowLeft','c','ArrowRight','r'].indexOf(e.key)
+ if(i>=0&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey){e.preventDefault();keys[i].click()}}
+report.onclick=()=>{const a=document.createElement('a');a.download='gusts.txt';a.href='data:text/plain;charset=utf-8,'+encodeURIComponent('Light retains 80%, heavy 45%.\n'+log.textContent);a.click()}
+show()
+</script></html>

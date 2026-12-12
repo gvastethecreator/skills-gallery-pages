@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Repo Rules Onboarding • First delivery</title><link rel=icon href="./mark.svg">
+<style>
+body{background:#111;color:#eee;margin:auto;max-width:1240px;padding:4vw;font:19px/1.5 Verdana,sans-serif}
+header{display:flex;align-items:center;gap:18px;font:16px monospace;text-transform:uppercase}
+header img{width:56px}
+h1{font:bold clamp(45px,7vw,96px)/1 Verdana;letter-spacing:-.07em;margin:20px 0}span{color:#e2cf99}
+main{display:grid;grid-template-columns:1.15fr 1fr;gap:5vw;align-items:center}
+svg{width:100%}article{background:#e6dfcf;color:#111;padding:7%;border-image:repeating-linear-gradient(120deg,#692b23 0 15px,#e6dfcf 15px 30px) 12;border-style:solid;border-width:12px 0 0}
+h2{font: bold 26px monospace}button{cursor:pointer;font:bold 16px Verdana;padding:14px 18px;margin:4px 0;background:#111;color:#eee;border:2px solid #111;display:block;text-align:left;width:100%}
+button:hover{background:#833927}button:focus-visible{outline:3px dashed #833927;outline-offset:2px}small{font: bold 14px monospace}
+pre{font:17px/1.6 monospace;white-space:pre-wrap}footer{border-top:1px dashed;margin-top:35px;padding-top:18px;font-size:15px}
+@media(max-width:780px){main{grid-template-columns:1fr}svg{max-height:250px}}
+article{box-shadow:0 9px 0 #ad9871}article small{letter-spacing:.12em}#hint:not(:empty){padding:12px;border-left:4px solid #833927;background:#f6edda}#guide:not(:empty){border-top:2px dashed #75654a;padding-top:16px}h2:focus{outline:none;text-decoration:underline;text-decoration-color:#833927;text-underline-offset:5px}
+@media(max-width:780px){svg{max-height:222px}h1{font-size:12vw}body{font-size:17px}article{padding:6%}footer{margin-bottom:20px}}
+button,select,input,label{-webkit-tap-highlight-color:rgba(180,155,126,.18);touch-action:manipulation}button:active:not(:disabled){filter:brightness(.87)}input{accent-color:#ddfa69}
+</style>
+<header><img src="./mark.svg" alt="">Repo rules onboarding</header>
+<main><div><h1>First <span>delivery.</span></h1>
+A fictional mail depot needs a new stamp caption. Follow the parcel and leave a short guide for the next contributor.
+<svg viewBox="0 0 530 330" role=img aria-label="Route from the mail room to a stamp press and dispatch">
+<path fill="#282726" d="M0 130L215 14 530 185 295 316Z"/>
+<path fill="none" stroke="#e2cf99" stroke-width="5" stroke-dasharray="8 9" d="M74 139L264 245 450 148"/>
+<g id=stops stroke="#111" stroke-width="3">
+<g transform="translate(15 62)"><path d="M0 35L64 0 130 35 64 72Z" fill="#efe2c0"/><path d="M0 35V99L64 136V72Z" fill="#a89165"/><path d="M64 72L130 35V99L64 136Z" fill="#ddc99e"/><path d="M82 82L114 63V75L82 94Z"/></g>
+<g transform="translate(200 95)"><path fill="#d58265" d="M0 105L64 70 128 105V126L64 161 0 126Z"/><path fill="#e2cf99" d="M15 99Q15 83 51 77V50C0 -8 128 -8 77 50V77Q113 83 113 99C113 128 15 128 15 99Z"/></g>
+<g transform="translate(373 50)"><path fill="#eee2ce" d="M0 82L58 50 140 93 82 127Z"/><path fill="#d3b889" d="M0 82L75 96 140 93 58 50Z"/><path fill="#b05e49" d="M60 95a15 10 0 1 0 30 0a15 10 0 1 0-30 0"/></g></g>
+<g fill="#fff" stroke="#111" stroke-width="4" paint-order="stroke" font-family="monospace" font-size="21"><text x="25" y="225">01 Intake</text><text x="197" y="294">02 Press</text><text x="366" y="206">03 Dispatch</text></g></svg></div>
+<article><small id=count></small><h2 id=titleText tabindex="-1"></h2><p id=clue></p><div id=options></div><p id=hint role=status></p><pre id=guide></pre></article></main>
+<footer>Keep each local fact in one place. A second client can point to the same guide. This exercise reads no files and runs no commands.</footer>
+<script>
+const route=[
+ ['Find the source','The intake ledger says the stamp catalog produces every preview. An older note suggests touching up the preview.', ['Edit the preview','Update the catalog'],1,'The next export would erase a touch-up.','Depot · Change captions in the stamp catalog. Previews are generated.'],
+ ['Choose a home','Only the foil press requires a mirrored proof. Both presses share the catalog.', ['Attach a note to foil work','Require mirrored proofs everywhere'],0,'Paper stamps print face up. Keep this exception local.','Foil only · Inspect a mirrored proof before dispatch.'],
+ ['Check the handoff','The depot task list includes “proof caption” at the depot root. An old sticky note mentions “scan all” with no matching task.', ['Record both tasks','Keep the listed task'],1,'An unlisted task needs confirmation before it goes into the guide.','Depot · Run “proof caption” from the depot root after caption edits.']]
+let step=0
+function visit(){
+ count.textContent='ROUTE / '+step+' OF 3 COLLECTED'
+ options.replaceChildren()
+ hint.textContent=''
+ guide.textContent=route.slice(0,step).map(r=>r[5]).join('\n\n')
+ Array.from(stops.children).forEach((g,i)=>g.style.opacity=i<=step?1:.52)
+ const row=route[step]
+ titleText.textContent=row?row[0]:'Ready for handoff'
+ clue.textContent=row?row[1]:'One shared guide and one foil note. The old task stays out until confirmed.'
+ const choices=row?row[2]:['Download field guide ↓','Start again']
+ choices.forEach((label,i)=>{
+ const b=document.createElement('button');b.textContent=label
+ b.onclick=()=>{
+ if(row&&i!==row[3]){hint.textContent=row[4];return}
+ if(!row&&!i){const a=document.createElement('a');a.download='depot-guide.txt';a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(guide.textContent);a.click();return}
+ step=row?step+1:0;visit();titleText.focus()}
+ options.append(b)})}
+visit()
+</script></html>

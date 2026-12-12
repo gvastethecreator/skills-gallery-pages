@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Codex Ruleset Builder — The type room</title><link rel=icon href="./mark.svg">
+<style>
+body{max-width:1300px;margin:auto;padding:4vw;background:#111;color:#eee;font:19px/1.45 Cambria,serif}
+header{text-align:center;border-block:4px double;padding:12px;letter-spacing:.19em;font-size:15px}
+h1{text-align:center;font-size:clamp(50px,9vw,136px);line-height:.9;margin:38px 0;letter-spacing:-.065em}i{color:#fec563}
+main{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}section{padding:14px;background:#292725;border:6px ridge #736451}
+button{background:linear-gradient(#48433e,#25211e);border:2px outset #877864;color:#fec563;min-height:54px;font:bold 19px Cambria,serif;cursor:pointer;padding:12px;text-align:left}
+section button{width:100%;margin:4px auto;display:flex;align-items:center;gap:20px}
+b{font-size:38px;line-height:1;transform:scaleX(-1)}button[aria-pressed=true]{color:#191411;background:#fec563}
+article{background:#ebe4cf;color:#221f19;padding:7%;box-shadow:7px 7px #111,8px 8px #d9caad}
+h2{border-bottom:5px double;font-size:38px;margin:0}pre{white-space:pre-wrap;font:21px/1.5 Cambria,serif}
+small{font:14px monospace}footer{margin-top:32px} @media(max-width:760px){main{grid-template-columns:1fr}}
+button:focus-visible{outline:3px solid white;outline-offset:2px}article button:focus-visible{outline-color:#111}button[aria-pressed=true]::after{content:"✓";margin-left:auto}button:disabled{color:#ddd}article{position:relative}article:after{content:"❦";position:absolute;right:7%;bottom:4%;font-size:46px;color:#623d23}
+@media(max-width:760px){section button{font-size:17px;gap:12px}article:after{font-size:32px}}
+button,select,input,label{-webkit-tap-highlight-color:rgba(180,155,126,.18);touch-action:manipulation}button:active:not(:disabled){filter:brightness(.87)}input{accent-color:#ddfa69}
+</style>
+<header>CODEX RULESET BUILDER</header>
+<h1>The <i>type</i> room</h1>
+<main><div>
+<p>Set the house rules for a fictional print shop. Lock a common line into both editions, then set a special instruction for each press.</p>
+<section>
+<button aria-pressed=true><b aria-hidden=true>H</b> House · check the paper size</button>
+<button aria-pressed=false><b aria-hidden=true>H</b> House · check the ink date</button>
+<button aria-pressed=true><b aria-hidden=true>P</b> Poster · proof at full size</button>
+<button aria-pressed=false><b aria-hidden=true>B</b> Book · test the fold</button>
+<button aria-pressed=false><b aria-hidden=true>W</b> Workstation · dim the lamp</button>
+</section><p>Select a type block to add or remove it. The work lamp belongs to one desk. Watch where its setting lands.</p>
+</div>
+<article><small>✥ &nbsp; IMPRESSION / LOCAL PREVIEW</small><h2>Press proof</h2>
+<pre id=proof></pre><p id=notice role=status></p>
+<button id=printout>Save proof ↓</button></article></main>
+<footer>Change the source once. Both editions inherit the house lines. The skill rebuilds affected editions and checks their contents before an authorized install. This proof stays on paper.</footer>
+<script>
+const sorts=[...document.querySelectorAll('section button')]
+const lines=['Match the paper size to the order.','Read the ink expiry date before filling.','Inspect a full-size poster before the run.','Fold one sheet before binding.','Dim the desk lamp.']
+function compose(){
+ const selected=sorts.map((b,i)=>b.getAttribute('aria-pressed')==='true'?lines[i]:'')
+ const house=selected.slice(0,2).filter(Boolean)
+ const edition=i=>[...house,selected[i]].filter(Boolean).join(' ')||'Empty'
+ proof.textContent='I. Poster\n'+edition(2)+'\n\nII. Book\n'+edition(3)+'\n\nDesk only\n'+(selected[4]||'No setting')
+ notice.textContent=house.length?'✓ '+house.length+' shared '+(house.length===1?'line':'lines')+' in each edition.':'Missing house type. Select at least one H line.'
+ printout.disabled=!house.length}
+sorts.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');compose()})
+printout.onclick=()=>{const a=document.createElement('a');a.download='impression.txt';a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(proof.textContent);a.click()}
+compose()
+</script></html>

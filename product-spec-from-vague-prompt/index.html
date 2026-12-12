@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Product Spec from Vague Prompt • Side A</title><link rel=icon href="./mark.svg">
+<style>
+body{margin:0;background:#111;color:#eee;font:18px/1.5 Georgia}main{max-width:1200px;margin:auto;padding:5vw}
+small,label,button{font: bold 14px monospace;letter-spacing:.06em}small{color:#ffa9cc}h1{font:italic clamp(42px,6vw,97px)/1 Georgia;letter-spacing:-.05em;margin:30px 0}
+section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+figure{margin:0;background:linear-gradient(135deg,#ffbed5,#b06687);padding:6%;border-radius:6%;box-shadow:0 10px #71334e;position:relative}
+.disc{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#1119 0 2px,#39363988 3px 4px),conic-gradient(#111,#999,#111 23%,#111 47%,#888,#111 73%);box-shadow:0 6px 12px #3219}
+.disc b{width:43%;aspect-ratio:1;border-radius:50%;background:#ffc8dc;color:#111;display:grid;place-items:center;text-align:center;font:italic bold clamp(18px,3vw,46px) Georgia}
+svg{width:44%;position:absolute;top:0;right:0}
+label{display:block;margin:24px 0 8px}select,button{background:#241d22;color:#fff;border:1px solid #bd8fa4;border-radius:25px;padding:14px;cursor:pointer;max-width:100%;font-size:16px}select{width:100%}button{background:#ffbed5;color:#111;margin-top:20px}
+pre{font:18px/1.6 Georgia;white-space:pre-wrap;border-top:1px solid #ffa9cc;padding-top:30px}h2{margin-top:65px} @media(max-width:750px){section{grid-template-columns:1fr}figure{width:65%;margin:auto}}
+#brief{max-width:72ch}#feedback{color:#ffbed5}select:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
+figure:after{content:"SIDE A   •   01";position:absolute;bottom:3%;left:5%;font:bold 12px monospace;color:#211722}
+@media(max-width:750px){figure{width:60%}figure:after{font-size:10px}h2{margin-top:36px}}
+button,select,input,label{-webkit-tap-highlight-color:rgba(180,155,126,.18);touch-action:manipulation}button:active:not(:disabled){filter:brightness(.87)}input{accent-color:#ddfa69}
+</style><main>
+<small>PRODUCT SPEC FROM VAGUE PROMPT &nbsp; / &nbsp; LISTENING BOOTH</small>
+<section><div><h1>“Help me pick something to play.”</h1>
+A DJ needs a transition. A commuter needs a song that ends before the train arrives. Mix a first release around one listener.
+<label for=who>01 / LISTENER</label><select id=who><option>Commuter · time left</option><option>DJ · tempo match</option></select>
+<label for=tune>02 / DEMO CUT</label><select id=tune><option>Velvet · 3 min · 90 BPM</option><option>Pollen · 5 min · 120 BPM</option></select>
+<button id=listen>Hear a two-second beat ▶</button><p id=feedback role=status></p></div>
+<figure aria-hidden=true><div class=disc><b id=rpm></b></div><svg viewBox="0 0 200 360"><circle cx="146" cy="56" r="32" fill="#232121"/><path d="M146 56L148 196 92 263" fill="none" stroke="#777" stroke-width="16"/><path d="M146 56L148 196 92 263" fill="none" stroke="#eee" stroke-width="8"/><path d="M107 243L72 284" stroke="#ffa9cc" stroke-width="23"/></svg></figure></section>
+<h2>Side A &nbsp; / &nbsp; Build brief</h2><pre id=brief aria-live=polite></pre><button id=take>Save this spec ↓</button>
+</main><script>
+let audio
+function mix(){
+ const dj=who.selectedIndex,track=tune.selectedIndex,field=dj?'tempo in BPM':'duration in minutes',limit=dj?'within 5 BPM of 120':'at most 4 minutes'
+ rpm.innerHTML=(track?120:90)+'<br>BPM'
+ feedback.textContent=(track===dj?'Fits':'Outside the cut')+' · '+limit
+ brief.textContent=[
+ dj?'Between sets, a DJ needs a track close to the live tempo to keep dancers moving.':'On a short ride, a commuter wants a complete song before their stop.',
+ 'Decision — '+(dj?'Tempo matters more than length on a live deck.':'Time is fixed on this ride. Tempo can vary.')+' Leave playlists and streaming for later. One match tests the idea.',
+ 'Flow — Open a local list of tracks → apply the preset → show the first match and its '+field+' → clear to see all tracks.',
+ 'Only the listener sees the list. Read titles and '+field+' from the device in memory. Assume list order breaks ties. Skip missing or invalid values and show the skipped count.',
+ 'Acceptance\n□ Given '+tune.value+', applying “'+limit+'” should '+(track===dj?'show that track.':'show no match.')+'\n□ Given both cuts, filtering should return only '+(dj?'Pollen':'Velvet')+'.\n□ Given an empty list, show “Add a track”. With one missing value, show “1 skipped”.\n□ Given both demo cuts, clearing the filter restores two titles.',
+ 'Risk — One constraint may be too little. In five trial rides or sets, count first picks played through. Revisit the filter if fewer than three finish.'
+ ].join('\n\n')}
+who.onchange=tune.onchange=mix;mix()
+listen.onclick=async()=>{
+ try{audio??=new AudioContext();await audio.resume()
+ listen.textContent="Playing · "+(tune.selectedIndex?120:90)+" BPM";tune.disabled=true
+ const period=60/(tune.selectedIndex?120:90)
+ for(let i=0;i<2;i+=period/2){
+ const t=audio.currentTime+i,o=audio.createOscillator(),g=audio.createGain()
+ o.frequency.value=Math.round(i*2/period)%2?440:220
+ g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.13)
+ o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.15)}
+ listen.disabled=true;setTimeout(()=>{listen.disabled=tune.disabled=false;listen.textContent="Hear a two-second beat ▶"},2000)
+ }catch{feedback.textContent='Audio unavailable. The brief still works.'}}
+take.onclick=()=>{const a=document.createElement('a');a.download='side-a.txt';a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(brief.textContent);a.click()}
+</script></html>

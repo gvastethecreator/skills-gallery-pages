@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Scope Control • Cut to fit</title><link rel=icon href="./mark.svg">
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;font:17px/1.45 Arial;margin:auto;padding:4vw;max-width:1400px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-block:1px solid;padding:15px 0;font:bold 15px monospace}
+h1{font:bold clamp(48px,11vw,155px)/.88 Arial;letter-spacing:-.085em;margin:4vw 0;text-transform:uppercase}em{color:#ff7038}
+main{display:grid;grid-template-columns:2fr 1fr;gap:4vw;margin:30px 0}
+article{background:#eee9dd;color:#171614;padding:4%;transform:rotate(-1deg);border-bottom:2px dashed}
+article:nth-child(2){transform:rotate(1deg);background:#ff7038}
+strong{display:block;font-size:1.3em;margin-bottom:12px}button{background:transparent;border:1px solid;color:inherit;padding:12px;font:bold 15px monospace;min-height:46px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#111;color:white}aside{background:repeating-linear-gradient(90deg,#aaa 0 1px,transparent 1px 12px) top/100% 12px no-repeat;padding-top:24px}
+pre{white-space:pre-wrap;font:16px/1.6 monospace}footer button{background:#ff7038;color:#111}button:focus-visible{outline:3px solid #111;outline-offset:2px;box-shadow:0 0 0 6px white}article button:focus-visible{position:relative;z-index:1} @media(max-width:760px){main{grid-template-columns:1fr}}
+aside em{font-weight:bold}aside{align-self:start;position:sticky;top:20px}article{padding:3%}article small{display:block;margin-top:10px;font-weight:bold}button[aria-pressed=true]::before{content:"✓ "}footer button:hover{outline:1px solid white}
+@media(max-width:760px){article{padding:18px}article button{width:100%;text-align:left}article button+button{border-top:0}aside{position:static}}
+button,select,input,label{-webkit-tap-highlight-color:rgba(180,155,126,.18);touch-action:manipulation}button:active:not(:disabled){filter:brightness(.87)}input{accent-color:#ddfa69}
+</style>
+<header>SCOPE CONTROL / PATCH WORKSHOP <span>ORDER № 038 &nbsp; ✂</span></header>
+<h1>Cut to <em>fit.</em></h1>
+<p>Fix one thing in a busy workspace. Sort the discoveries and see what belongs in a reviewable patch.</p>
+<main><section><article><strong>✂ Order · Show the correct number of seats left after a cancellation.</strong>Someone else is changing the seat icons. Keep that work intact.</article><div id=stack></div></section>
+<aside><em>INSPECTION / 03 STRIPS</em><pre id=slip aria-live=polite></pre></aside></main>
+<footer>Take the marked-up work order with you. <button id=save>Download review ↓</button></footer>
+<script>
+const jobs=[
+['The count still includes cancelled seats.',0,'Until those seats are excluded the total is wrong.'],
+['The same counter still says “1 seats”.',1,'A one-word fix keeps the changed count readable.'],
+['The seating chart could use new icons.',2,'A separate design task overlaps existing work.']]
+const labels=['Essential','Small related fix','Separate request'], picks=[-1,-1,-1]
+jobs.forEach(([title],i)=>{
+ const row=document.createElement('article')
+ row.innerHTML='<strong>0'+(i+1)+' / '+title+'</strong>'
+ labels.forEach((label,j)=>{
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=()=>{picks[i]=j;update()}
+ row.append(b)})
+ row.setAttribute("role","group");row.setAttribute("aria-label",title);row.append(document.createElement("small"))
+ stack.append(row)})
+function update(){
+ stack.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',picks[Math.floor(k/3)]===k%3))
+ stack.querySelectorAll('small').forEach((el,i)=>{el.textContent=picks[i]<0?'':(jobs[i][1]===picks[i]?'Fits. ':'Reconsider. ')+jobs[i][2]})
+ slip.textContent=picks.filter(x=>x>=0).length+' / 3 classified\n\n'+jobs.map(([t,a,r],i)=>'0'+(i+1)+' '+(picks[i]<0?'Awaiting cut':labels[picks[i]]+' → '+(a===picks[i]?'Fits':'Try '+labels[a])+'\n'+r)).join('\n\n')+'\n\nProof to collect\nCancel one of two bookings on a two-seat trip. Expect “1 seat left”. Review only the counter changes.'}
+update()
+save.onclick=()=>{const a=document.createElement('a');a.download='work-order.txt';a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(document.querySelector('article').innerText+'\n'+jobs.map(([t],i)=>(i+1)+' '+t).join('\n')+'\n'+slip.textContent);a.click()}
+</script></html>
