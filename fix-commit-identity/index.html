@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fix Commit Identity · Credit press</title><link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+body{margin:0;background:#111;color:#eee;font:17px/1.5 monospace}main{width:min(90%,1080px);margin:4vw auto}h1{font:1000 clamp(52px,9vw,122px)/.92 Arial;letter-spacing:-.07em;margin:.28em 0;text-transform:uppercase}strong{color:#ff795e}header{border-block:5px solid;padding:12px 0;letter-spacing:.08em}section{display:grid;grid-template-columns:2fr 1fr;gap:32px;margin:36px 0}article{background:#e2ddcd;color:#181715;padding:clamp(18px,3vw,44px);background-image:radial-gradient(#1112 .8px,transparent 1px);background-size:5px 5px;border-block:9px dotted #111;overflow-wrap:anywhere}h2{font:bold 32px Arial;margin:12px 0}dl{border-block:2px solid}dt{font-size:15px;margin-top:14px}dd{margin:0 0 14px;font-weight:bold}button{background:#ff7156;color:#111;cursor:pointer;font:inherit;padding:14px;border:none;font-weight:bold}button:disabled{background:#555;color:#ccc;cursor:default}mark{display:inline-block;background:transparent;color:#a32712;border:4px double;padding:6px 15px;transform:rotate(-4deg);font:bold 22px monospace}summary{cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:5px}p{max-width:68ch}@media(max-width:820px){section{display:block}aside{margin-top:24px}}
+del:not([hidden]){display:block;color:#8b2917;font-size:16px}summary{padding:14px 0}aside{align-self:center}@media(max-width:480px){h1{font-size:13vw}section{margin:18px 0}header{font-size:14px}article{padding:15px}dd{margin-bottom:8px}dt{margin-top:8px}}</style>
+<main><header>FIX COMMIT IDENTITY &nbsp; / &nbsp; FICTIONAL PRINT SHOP</header>
+<h1>Check the<br><strong>fine print.</strong></h1>
+<p>A name can look right while the address points nowhere. Trace one edition through a simulated history repair. Everything stays on this page.</p>
+<section><article><mark id="stamp">FIRST PROOF</mark>
+<h2>Set the chapter titles</h2>
+<dl><dt>01 / AUTHOR + COMMITTER</dt><dd><del id="old" hidden>pica@press.local</del><span id="credit">Pica &lt;pica@press.local&gt;</span></dd>
+<dt>02 / CONTRIBUTOR</dt><dd>Quill · independent editor</dd>
+<dt>03 / AUTOMATION</dt><dd>Proofreader [bot]</dd></dl>
+<div id="foot">Edition A &nbsp; ✳ &nbsp; Three original records</div></article>
+<aside><strong id="phase">01 / INSPECT</strong><p id="story" aria-live="polite">Pica owns the first record. The second belongs to another person and the third to a bot. Which credits should move?</p>
+<button id="press">Audit the edition</button></aside></section>
+<details><summary>What a real rewrite involves</summary><p>Use this skill only on explicit request. Confirm the account address and review affected commits, trailers and tags before approving. Start with a clean checkout, retain backup references and stop on signing failure. Rebuilding history changes commit IDs, including descendants whose credits stay intact.</p><p>Check signatures and account attribution separately. Updating a remote requires separate approval. This example never runs Git, signs data or contacts an account.</p></details></main>
+<script>
+const by=id=>document.getElementById(id),press=by('press')
+const steps=[
+ ['02 / REVIEW','Pica confirmed ownership of the local address and the linked target pica@example.org. Change author and committer on 01 only. Keep the other credits and all dates. No tags or trailers in this edition.','Approve sample correction','1 CHANGE'],
+ ['03 / REPRINT','Compare the new imprint with the old address pica@press.local. All three record IDs would change because each depends on the previous one.','Check sample credits','REPRINT'],
+ ['04 / CHECK','The first pair now matches the target. Quill and the bot retain their credits. This checks the sample fields only. Signing and account linkage remain untested.','Reset the press','FIELDS MATCH']]
+let step=0
+press.onclick=()=>{
+ if(step===3){location.reload();return}
+ const [phase,story,label,stamp]=steps[step++]
+ by('phase').textContent=phase;by('story').textContent=story;press.textContent=label;by('stamp').textContent=stamp
+ if(step===2){by('old').hidden=false;by('credit').textContent='Pica <pica@example.org>';by('foot').textContent='Edition B ✳ Original preserved in sample'}
+}
+</script></html>

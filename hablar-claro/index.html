@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hablar claro · Mesa de edición</title><link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+body{background:#111;color:#eee;font:18px/1.5 Arial;margin:4vw auto;width:min(90%,1060px)}h1{font:italic clamp(54px,10vw,135px)/1 Georgia;letter-spacing:-.06em;margin:.25em 0;color:#ffa5be}nav{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0}button{cursor:pointer;border:1px solid #888;color:inherit;background:none;padding:12px 18px;font:inherit;border-radius:32px}button[aria-pressed=true],#copy{background:#ffa5be;color:#111;border-color:#ffa5be}main{display:grid;grid-template-columns:1fr 1fr;gap:4vw}article{background:#eee9df;color:#222;padding:clamp(22px,4vw,52px);border-radius:32px 32px 32px 0;align-self:start}blockquote,textarea{font:clamp(23px,2.3vw,32px)/1.35 Georgia;margin:16px 0 28px}textarea{width:100%;box-sizing:border-box;background:transparent;border:none;color:#111;field-sizing:content;min-height:4em;resize:vertical}small{font:bold 14px monospace;letter-spacing:.1em}label{display:block;padding:16px 0;border-top:1px solid #555;cursor:pointer}input{accent-color:#ffa5be;width:18px;height:18px;margin-right:10px}em{display:block;margin-left:32px;color:#ccc;font:16px/1.45 Arial}del{text-decoration:2px #ff789e line-through}body :focus-visible{outline:3px solid #ffc85e;outline-offset:4px}article :focus-visible{outline-color:#721339}@media(max-width:730px){main{display:block}article{margin-top:24px}}
+article label{border:0;padding:0}article output{display:block;margin-top:12px;font-size:16px}article{border-bottom-left-radius:0}#copy{background:#781337;color:#fff}nav button{font-size:16px;padding:12px} @media(max-width:480px){nav{gap:6px}nav button{padding:12px 9px;font-size:15px}}</style>
+<small>TALLER DE RESPUESTAS EN ESPAÑOL</small><h1>Hablar claro.</h1>
+<p>¿Qué necesita saber quien está del otro lado del chat?</p>
+<nav aria-label="Elegir conversación"><button aria-pressed="true">¿Ya está en vivo?</button><button aria-pressed="false">¿Perdí mi pedido?</button></nav>
+<main><section><small>BORRADOR</small><blockquote id="draft"></blockquote>
+<label><input type="checkbox" checked>Dar la respuesta primero<em id="reason"></em></label>
+<label><input type="checkbox">Decir quién hace qué<em id="actor"></em></label>
+<label><input type="checkbox">Quitar la despedida de trámite<em>La persona ya sabe qué esperar.</em></label></section>
+<article><label for="reply"><small>MENSAJE PARA EL CHAT</small></label><textarea rows="9" readonly id="reply"></textarea><button id="copy">Copiar mensaje</button> <output id="status"></output></article></main>
+<script>
+const cases=[
+['La corrección todavía no está en producción.','Se realizó una prueba local y se procederá a repetirla en producción después de publicar.','Probé la corrección en mi equipo. Voy a repetir la prueba en producción después de publicar.','Una prueba local no confirma que el cambio esté en vivo.','La misma persona probó el cambio y va a verificarlo.'],
+['Tu pedido sigue reservado hasta las 18 h de hoy.','Se requiere la presentación del código en caja antes de las 18 h de hoy.','Mostrá el código en caja para retirarlo.','La reserva tiene un límite que cambia lo que podés hacer.','Quien retira el pedido tiene que mostrar el código.']]
+const el=id=>document.getElementById(id),checks=[...document.querySelectorAll('input')],tabs=document.querySelectorAll('nav button'),tail=' Quedo a disposición para cualquier otra consulta.'
+let current=0
+function edit(){
+ const [lead,passive,active,why,who]=cases[current], [first,clear,short]=checks.map(c=>c.checked)
+ el('draft').textContent=passive+' '+lead+tail
+ if(short){el('draft').textContent=passive+' '+lead;let d=document.createElement('del');d.textContent=tail;el('draft').append(d)}
+ el('reason').textContent=why;el('actor').textContent=who
+ const action=clear?active:passive
+ el('reply').value=(first?lead+' '+action:action+' '+lead)+(short?'':tail)
+ el('status').textContent=el('reply').value.split(/\s+/).length+' palabras'
+}
+checks.forEach(c=>c.onchange=edit)
+tabs.forEach((t,i)=>t.onclick=()=>{current=i;tabs.forEach(b=>b.setAttribute('aria-pressed',b===t));edit()})
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('reply').value);el('status').textContent='Copiado'}catch{el('reply').select();el('status').textContent='Usá la opción Copiar'}}
+edit()
+</script></html>

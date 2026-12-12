@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README Designer · Folio</title><link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+body{background:#111;color:#eee;margin:auto;width:min(92%,1220px);font:18px/1.55 Georgia}header,nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:24px 0;font:16px monospace}main{display:grid;grid-template-columns:46% 1fr;gap:5%}article{background:#d7ed71;color:#151510;padding:8%;box-shadow:inset 9px 0 #98a54e,inset 12px 0 #111;align-self:start}h1{font:900 clamp(72px,12vw,164px)/1 Arial;letter-spacing:-.09em;margin:0}svg{width:100%;margin:8% 0}h2{font:normal clamp(36px,4vw,62px)/1 Georgia;margin:.3em 0}button,a{font:16px monospace;color:#eee;background:none;border:none;border-bottom:2px solid #777;padding:12px 0;cursor:pointer}button[aria-pressed=true]{color:#d7ed71;border-color:currentColor}a{display:inline-block;background:#d7ed71;color:#111;padding:14px;text-decoration:none}pre{padding:20px;background:#202020;font:16px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}section{min-width:0}:focus-visible{outline:3px solid white;outline-offset:4px}summary{cursor:pointer}@media(max-width:760px){main{display:block}section{margin:38px 0}article{padding:6% 9%}svg{max-height:230px}}
+details{margin:22px 0}summary{padding:10px 0}nav{gap:8px}button{min-height:46px}pre::first-line{color:#d7ed71;font-weight:bold}@media(max-width:420px){nav button{font-size:14px}pre{padding:14px}}</style>
+<header><strong>README DESIGNER</strong><span>Fictional edition / 01</span></header>
+<main><article><h1>Folio</h1><strong>A pocket guide to folding a booklet.</strong>
+<svg viewBox="0 0 400 310" role="img" aria-label="A concertina of black and ivory folded paper"><path d="M5 240 186 304 398 194 211 125Z" fill="#aabb59"/><g stroke="#111" stroke-width="3"><path fill="#111" d="M8 94 72 146 140 58 207 114 275 22 342 79 392 9V161L342 231 275 174 207 266 140 210 72 298 8 246Z"/><path fill="#f5f1d9" d="M72 146 140 58V210L72 298ZM207 114 275 22V174L207 266ZM342 79 392 9V161L342 231Z"/><path d="M84 157 128 100M84 172 128 115M84 187 128 130M219 124 263 64M219 139 263 79M219 154 263 94" fill="none"/></g></svg>
+<div>Print craft &nbsp; / &nbsp; One sheet, eight pages</div></article>
+<section><h2>Who opens it first?</h2><p>Choose a reader. The opening section changes, and the full Markdown follows that order.</p>
+<nav aria-label="Primary reader"><button aria-pressed="true">Evaluator</button><button aria-pressed="false">First print</button><button aria-pressed="false">Contributor</button></nav>
+<p id="why" aria-live="polite"></p><pre id="md"></pre><a download="README.md" id="save">↓ Save sample Markdown</a>
+<details><summary>What supports these claims?</summary><p>The fictional project brief specifies a printable A4 sheet with numbered panels, a central slit and a folded proof for edits. No installer, release or license is assumed. The download contains the README only.</p></details></section></main>
+<script>
+const blocks=['## Is it a fit?\nUse an A4 printer and scissors. The guide covers a single sheet, with no binding or staples.','## First print\nPrint the layout on A4 at actual size. Crease the guides, cut the marked center slit and fold along the arrows. Check that pages 1–8 read in order.','## Contribute\nInclude a photo of the folded proof with layout edits. Show both sides of the center fold.']
+const buttons=document.querySelectorAll('button'),save=document.getElementById('save')
+function choose(i){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.getElementById('why').textContent=['Lead with tools and limits so readers can decide before printing.','Give the reader an observable check for a successful fold.','Put the proof required for a layout change within reach.'][i]
+ const src='# Folio\n\nFold one sheet into an eight-page booklet.\n\n'+[blocks[i],...blocks.filter((_,j)=>j!==i)].join('\n\n')+'\n'
+ document.getElementById('md').textContent=src
+ save.href='data:text/markdown;charset=utf-8,'+encodeURIComponent(src)
+}
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));choose(0)
+</script></html>

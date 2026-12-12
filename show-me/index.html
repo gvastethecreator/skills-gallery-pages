@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Show Me · Light meter</title><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+body{background:#111;color:#eee;margin:4vw auto;width:min(92%,1120px);font:17px/1.5 system-ui}header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}header,small,b,output{font: bold 15px monospace;letter-spacing:.07em;color:#ffb448}header{border-bottom:1px solid #555;padding-bottom:18px}h1{font-size:clamp(36px,6vw,84px);letter-spacing:-.055em;line-height:1;margin:.6em 0}svg{display:block;width:100%;background:#201e1a}section{background:#292722;padding:24px}label{flex:1 1 220px}input{width:100%;accent-color:#ffb448;display:block;height:44px}button{background:#ffb448;color:#111;font:bold 16px system-ui;border:0;padding:15px;cursor:pointer}:focus-visible{outline:3px solid white;outline-offset:4px}footer p{max-width:62ch}details{border-top:1px solid #666;padding:16px 0}summary{cursor:pointer}
+@media(max-width:560px){section{padding:16px;gap:6px}footer{gap:0;padding-bottom:18px}header,small{font-size:13px}svg text{font-size:30px}}summary{padding:10px 0}</style>
+<header><span>◉ SHOW ME</span><span>IN CHAT / OPTICS</span></header>
+<main><h1>Why did the frame<br>get brighter?</h1>
+<svg viewBox="0 0 900 324" role="img" aria-label="Light passes through an adjustable opening onto a mountain photograph. A wider opening admits a thicker beam.">
+<defs><linearGradient id="beam"><stop stop-color="#ffac33" stop-opacity=".05"/><stop offset="1" stop-color="#ffcd78"/></linearGradient><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#643428"/><stop offset="1" stop-color="#ffa649"/></linearGradient><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0V27" stroke="#ffffff18" fill="none"/></pattern></defs>
+<path fill="url(#grid)" d="M0 0H900V324H0Z"/>
+<circle cx="100" cy="162" r="39" fill="#ffe2a5"/><circle cx="100" cy="162" r="52" stroke="#ffa538" fill="none"/>
+<path id="light" fill="url(#beam)"/><path id="gate" stroke="#eee" stroke-width="13"/>
+<g transform="translate(580 30)"><g id="photo"><rect width="286" height="264" fill="url(#sky)"/><circle cx="188" cy="104" r="54" fill="#ffdb89"/><path d="M0 135 49 93 104 146 142 124 213 165 286 103V264H0" fill="#9e4d31"/><path d="M0 181 87 130 201 202 286 141V264H0" fill="#48261e"/><path d="M0 192Q96 260 286 169V264H0" fill="#1b1614"/></g><path d="M12 40V12H40M246 252H274V224" stroke="white" fill="none" stroke-width="2"/></g>
+<g fill="#fff" font-family="monospace" font-size="26"><text x="52" y="288">SOURCE</text><text x="245" y="288">APERTURE</text><text x="436" y="288" id="factor"/></g></svg>
+<section><label>Aperture · <output id="number"></output><input type="range" id="stop" min="0" max="4" value="3" aria-label="Aperture from f/8 to f/2"></label><button id="base">Reset to f/4</button></section>
+<footer><p id="answer" aria-live="polite"></p><small>ISO 100 · 1/125 s</small></footer>
+<details><summary>How Show Me answers in chat</summary><p>One question, one diagram. Move the iris to see the cause beside the effect. For a text chat, the same idea fits on one line.</p><code id="line"></code><p>Each step doubles the opening area. The f-numbers are rounded. This drawing models exposure only, with a simplified brightness preview.</p></details></main>
+<script>
+const get=id=>document.getElementById(id),slider=get('stop')
+function meter(){
+ const i=+slider.value,n=[8,5.6,4,2.8,2][i],k=2**(i-2),r=32*Math.sqrt(k)
+ get('gate').setAttribute('d','M310 42V'+(162-r)+'M310 246V'+(162+r))
+ get('light').setAttribute('d','M100 123L310 '+(162-r)+' 580 50V274L310 '+(162+r)+' 100 201Z')
+ get('photo').style.filter='brightness('+Math.sqrt(k)+')'
+ get('factor').textContent=k+'×'
+ get('number').textContent='f/'+n
+ slider.setAttribute('aria-valuetext','f/'+n)
+ get('answer').textContent=i===2?'This is the reference frame. Open the iris one step to double the light.':'At f/'+n+' the opening is '+(i>2?'wider':'narrower')+'. The sensor receives '+k+'× the light it gets at f/4, in the same time.'
+ get('line').textContent='f/'+n+' → '+k+'× area → '+k+'× light vs f/4'
+}
+slider.oninput=meter
+get('base').onclick=()=>{slider.value=2;meter()}
+meter()
+</script></html>
