@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Hear an original eight-bar racing loop, switch game states and take the notes home. Explore the Game Music Composer skill.">
+  <title>Game Music Composer — Solar Relay</title>
+  <link rel="icon" href="signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="score.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <header class="width">
+    <a class="brand" href="#listen"><img src="signal.svg" width="36" height="32" alt="">Game Music Composer</a>
+    <nav aria-label="Resources">
+      <a href="#brief">Scene brief</a>
+      <a href="https://github.com/gvastethecreator/game-music-composer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="width" id="listen">
+    <section class="hero" aria-labelledby="title">
+      <div class="text">
+        <h1 id="title">Game Music<br><em>Composer</em><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M44 0C46 34 54 42 88 44C54 46 46 54 44 88C42 54 34 46 0 44C34 42 42 34 44 0Z"/></svg></h1>
+        <p>Score a solar race. Keep the melody in orbit as the last lap turns into a chase.</p>
+        <div class="transport">
+          <button id="play" aria-label="Play Solar Relay">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 5L35 20L10 35Z"/></svg>
+          </button>
+          <div class="track">
+            <div><strong>Solar Relay</strong><time id="clock">0:00 / 0:16</time></div>
+            <input id="scrub" type="range" min="0" max="15.99" value="0" step="0.01" aria-label="Position in the loop" aria-valuetext="0 seconds">
+          </div>
+          <button id="volume" aria-label="Mute audio" title="Mute audio">
+            <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 10h4l6-5v16l-6-5H3Z" fill="currentColor"/>
+              <path id="waves" d="M17 8q5 5 0 10M20 5q8 8 0 16"/>
+            </svg>
+          </button>
+        </div>
+        <div id="audio-error" role="alert"></div>
+        <div class="states" role="group" aria-label="Game state">
+          <span>Game state</span>
+          <button data-mix="cruise" aria-pressed="true"><i></i>Cruise</button>
+          <button data-mix="chase" aria-pressed="false"><i></i>Chase</button>
+        </div>
+      </div>
+      <figure>
+        <svg id="orbit" viewBox="-310 -310 620 620" role="img" aria-label="Solar Relay, an eight-bar circular score. From the outside in, each ring shows one part, lead, chords, bass and drums.">
+          <defs>
+            <radialGradient id="shell">
+              <stop offset=".4" stop-color="#202020"/><stop offset=".99" stop-color="#161616"/>
+              <stop offset="1" stop-color="#303030"/>
+            </radialGradient>
+            <clipPath id="label"><circle r="106"/></clipPath>
+            <pattern id="scan" patternUnits="userSpaceOnUse" width="3" height="3"><path d="M0 0H3" stroke="#111" stroke-width=".65"/></pattern>
+          </defs>
+          <circle r="277" fill="url(#shell)" stroke="#4c4946"/>
+          <g id="ticks"></g>
+          <g id="rings"></g>
+          <g id="hand"><path d="M0 -115V-279" stroke="#fff9e8" stroke-width="2"/><path d="M-6 -288H6L0 -278Z" fill="#fff9e8"/></g>
+          <circle r="111" fill="#111" stroke="#454242"/>
+          <g clip-path="url(#label)">
+            <circle r="106" fill="#ff572e"/>
+            <circle cx="-12" cy="-10" r="69" fill="#ffe8ae"/>
+            <path fill="#ff572e" d="M-79 -19H71v1H-79zM-77 -12H75v2H-77zM-82 -4H66v3H-82zM-73 5H66v4H-73zM-77 16H61v5H-77zM-62 28H55v7H-62z"/>
+            <path fill="#822522" d="M-110 6L-85 -9 -78 -2 -65 -9 -59 3 -46 8 -35 21 -22 16 -5 26 23 11 30 15 52 3 64 -10 74 -6 98 -32 113 -19V113H-111Z"/>
+            <path fill="#201919" d="M-110 -17L-83 6 -72 2 -58 20 -37 24 -15 35 0 37 43 23 58 21 64 12 89 4 111 -12V112H-112Z"/>
+            <path fill="#ff7943" d="M-83 112L-6 36H9L81 112Z"/>
+            <path fill="#151515" d="M-70 103L-5 36H8L67 103Z"/>
+            <path fill="#ffe8ae" d="M0 36H1L2 45H-1ZM-2 51H3L4 66H-3ZM-4 78H5L7 112H-6Z"/>
+            <circle r="106" fill="url(#scan)" opacity=".42"/>
+            <path d="M-109 50L94 -72L27 -16Z" fill="#fff1cf"/>
+            <path d="M-109 51L35 -14L85 -40L24 -13L-94 63Z" fill="#ff572e"/>
+            <circle r="9" fill="#111" stroke="#fff0c6" stroke-width="2"/>
+          </g>
+        </svg>
+        <figcaption><span>8 bars</span><span>120 BPM</span><span>F minor</span><span>4/4</span></figcaption>
+      </figure>
+    </section>
+    <section class="arrangement" aria-labelledby="arr-title">
+      <div class="section-head">
+        <div><h2 id="arr-title">Inside the loop</h2><span>Tap a part to mute it.</span></div>
+        <button id="midi">Export MIDI <span aria-hidden="true">↓</span></button>
+      </div>
+      <div id="parts"></div>
+      <p class="mix-note" id="mix-note" role="status">Cruise keeps the bass low and the drums in the distance.</p>
+    </section>
+    <section id="brief">
+      <div>
+        <div class="eyebrow">Try this scene</div>
+        <h2>Give the music<br><em>a job.</em></h2>
+        <p>Game Music Composer turns a brief into an editable score. Inspect the parts, refine a phrase and export MIDI or render audio.</p>
+      </div>
+      <div class="prompt">
+        <blockquote>“<span id="words">Write an eight-bar loop for a solar racer in F minor at 120 BPM. Start the lead on C, F, A♭ and G. Keep that call intact as the race shifts from cruise to chase. Bring up the bass and drums without restarting the loop.</span>”</blockquote>
+        <button id="copy">Copy brief <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+  <footer class="width">
+    <p>Solar Relay is an original browser demo. The MIDI file carries your active parts and mix levels. Synth sounds depend on the player.</p>
+    <a href="https://github.com/gvastethecreator/game-music-composer#quick-start">Get Game Music Composer ↗</a>
+  </footer>
+</body>
+</html>
