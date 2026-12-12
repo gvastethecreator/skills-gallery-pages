@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Graph Creation · The specimen press</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#eee;font:16px/1.45 Arial,sans-serif;--lilac:#d0b0fa}main{display:grid;grid-template-columns:minmax(270px,26%) minmax(0,1fr);min-height:100vh}aside{padding:clamp(22px,3vw,60px);border-right:1px solid #444;display:flex;flex-direction:column;gap:18px}h1{font:normal clamp(39px,4vw,82px)/.98 Georgia;letter-spacing:-.055em;margin:0}h1 i,a{color:var(--lilac)}p{margin:0;max-width:55ch}small,legend,label,summary{font:14px/1.5 monospace}input,button{font:inherit;padding:14px;border:1px solid #777;color:#eee;background:#111;border-radius:0;min-width:0}input{display:block;width:100%;margin-top:6px;font:21px Georgia}fieldset{padding:0;margin:0;border:0;display:flex;gap:6px;flex-wrap:wrap}legend{margin-bottom:7px}button,summary{cursor:pointer}button[aria-pressed=true]{border-color:var(--lilac);box-shadow:inset 0 -4px var(--lilac)}button:hover{border-color:white}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffce68;outline-offset:4px}#save{color:#111;background:var(--lilac);font-weight:bold}details p{margin:15px 0}section{padding:2vw 4vw;align-self:center}figure{margin:0}canvas{display:block;width:100%;height:auto}figcaption{display:flex;justify-content:space-between;gap:10px;margin:12px 0 30px;color:#ccc;font:13px monospace}.proofs{display:grid;grid-template-columns:1.5fr 1fr 1.45fr;gap:3vw;align-items:start}.proofs canvas{object-fit:cover;aspect-ratio:1}.proofs figure:first-child canvas{aspect-ratio:1.5}.proofs p{font:italic clamp(20px,2.1vw,36px)/1.15 Georgia;color:var(--lilac)}.proofs small{display:block;margin-top:15px}#status{color:#ffce68}#status:empty{display:none}code{overflow-wrap:anywhere}
+@media(max-width:850px){main{display:flex;flex-direction:column}aside{display:contents}aside h1{order:-3;margin:24px 5vw 0}aside>p{order:-2}aside>label{order:-1}main{gap:18px}aside>*{margin:0 5vw}section{order:0;width:100%;padding:0 5vw}fieldset{order:-1;display:flex;align-items:center;gap:0}
+fieldset legend{float:left;margin:0 auto 0 0}
+fieldset button{font-size:15px;min-height:44px;padding:8px 12px}
+#save,details,#status{order:1}main{gap:12px}
+.proofs p{font-size:20px}details{padding-bottom:30px}.proofs{grid-template-columns:1.5fr 1fr}.proofs div{grid-column:1/-1}.proofs small{margin:7px 0}figcaption{margin-bottom:14px}}
+</style>
+<main>
+<aside>
+<h1>Open Graph<br><i>Creation</i></h1>
+<p>Print a cover for a botanical essay. Give a stranger a reason to open it in a crowded feed.</p>
+<label for="title">Headline<input id="title" value="How a leaf unfolds" maxlength="55" autocomplete="off"></label>
+<fieldset><legend>Composition</legend><button id="left" aria-pressed="true">Margin</button><button id="center" aria-pressed="false">Center</button></fieldset>
+<fieldset><legend>Paper</legend><button id="light" aria-pressed="true">Orchid</button><button id="dark" aria-pressed="false">Carbon</button></fieldset>
+<button id="save">Download PNG ↓</button>
+<small id="status" role="status"></small>
+<details><summary>Wire it into a page</summary>
+<p>Save the PNG with your site assets. Install the skill and ask your agent to set the absolute image URL, dimensions and descriptive alt text in the initial HTML. Check the deployed HTML and PNG as a crawler would.</p>
+<code>npx skills add gvastethecreator/opengraph-creation</code>
+<p><a href="https://github.com/gvastethecreator/opengraph-creation">See published examples ↗</a></p></details>
+</aside>
+<section aria-label="Print and crop previews">
+<figure><canvas id="print" width="1200" height="630" role="img"></canvas><figcaption><span>01 / Original</span><span>1200 × 630 px</span></figcaption></figure>
+<div class="proofs">
+<figure><canvas id="wide" width="945" height="630" role="img"></canvas><figcaption>02 / 3∶2 crop</figcaption></figure>
+<figure><canvas id="square" width="630" height="630" role="img"></canvas><figcaption>03 / Square</figcaption></figure>
+<div><p id="hint">Did the first word survive?</p><small id="tip">Try Center to protect the title. The PNG keeps the full frame.</small></div>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),paper=$('print'),c=paper.getContext('2d')
+let centered=false,dark=false
+function leaf(x,y,rotation,size,ink){
+ c.save()
+ c.translate(x,y)
+ c.rotate(rotation)
+ c.scale(size,size)
+ c.strokeStyle=ink
+ c.lineWidth=2.3
+ for(let i=-126;i<=126;i++){
+ const t=i/126,a=t*1.33
+ const length=355-87*Math.pow(Math.abs(t),3)-65*Math.exp(-Math.abs(t)*28)+9*Math.sin(29*t)+5*Math.sin(71*t)
+ c.beginPath()
+ c.moveTo(0,0)
+ c.bezierCurveTo(12,-88,Math.sin(a)*192,-Math.cos(a)*204,Math.sin(a)*length,-Math.cos(a)*length)
+ c.stroke()
+ }
+ c.lineWidth=7
+ c.beginPath()
+ c.moveTo(0,0)
+ c.quadraticCurveTo(-27,122,31,310)
+ c.stroke()
+ c.restore()
+}
+function draw(){
+ const title=$('title').value.trim()||'How a leaf unfolds'
+ const ink=dark?'#ebdafa':'#211627',bg=dark?'#211627':'#d6b5fb'
+ c.fillStyle=bg
+ c.fillRect(0,0,1200,630)
+ c.fillStyle=dark?'#a54622':'#ff6037'
+ c.beginPath()
+ c.arc(centered?1110:930,236,208,0,Math.PI*2)
+ c.fill()
+ leaf(centered?1120:961,458,.34,centered?.75:1.16,ink)
+ if(centered)leaf(40,393,-.5,.79,ink)
+ c.fillStyle=ink
+ c.textAlign=centered?'center':'left'
+ const x=centered?600:57
+ c.font='bold 23px monospace'
+ c.fillText('FIELD NOTES   /   BOTANY',x,70)
+ c.fillText('PLATE   07     ✳',x,578)
+ const width=centered?564:630
+ let lines,size
+ for(size=156;size>=12;size-=2){
+ c.font='italic '+size+'px Georgia, serif'
+ lines=['']
+ for(const word of title.split(/\s+/)){
+ const i=lines.length-1,test=(lines[i]+' '+word).trim()
+ if(lines[i]&&c.measureText(test).width>width)lines.push(word)
+ else lines[i]=test
+ }
+ if(lines.length*size<=396&&lines.every(l=>c.measureText(l).width<=width))break
+ }
+ lines.forEach((l,i)=>c.fillText(l,x,314+size*(.31+i-(lines.length-1)/2),width))
+ $('wide').getContext('2d').drawImage(paper,128,0,945,630,0,0,945,630)
+ $('square').getContext('2d').drawImage(paper,285,0,630,630,0,0,630,630)
+ for(const id of ['print','wide','square'])$(id).setAttribute('aria-label',(id==='square'?'Square crop of ':id==='wide'?'Three by two crop of ':'')+title+' — fan-shaped ginkgo leaf against a sun')
+ $('hint').textContent=centered?'Can you read it at a glance?':'Did the first word survive?'
+ $('tip').textContent=centered?'Both crops share the original center. The PNG keeps the full frame.':'Try Center to protect the title. The PNG keeps the full frame.'
+ $('status').textContent=$('title').value.trim()?'':'Showing the sample headline.'
+}
+for(const [a,b,set] of [['left','center',v=>centered=v],['light','dark',v=>dark=v]]){
+ for(const id of [a,b])$(id).onclick=()=>{
+ $(a).setAttribute('aria-pressed',id===a)
+ $(b).setAttribute('aria-pressed',id===b)
+ set(id===b)
+ draw()
+ }
+}
+$('title').oninput=draw
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.download='field-notes-1200x630.png'
+ link.href=paper.toDataURL('image/png')
+ link.click()
+ $('status').textContent='PNG prepared · 1200 × 630'
+}
+draw()
+</script>
+</html>

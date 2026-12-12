@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience Design · Late to the stars</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#111;color:#efebe3;font:18px/1.45 Georgia,serif;max-width:1370px;padding:0 5vw}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}header,footer{padding:24px 0;border-bottom:1px solid #52504b}small,header,footer,button,code{font:14px/1.5 monospace}small,header{text-transform:uppercase;letter-spacing:.09em}main{display:grid;grid-template-columns:1fr 42%;align-items:center;gap:6vw;padding:6vh 0}h1{font:normal clamp(64px,8vw,122px)/.91 Georgia;letter-spacing:-.064em;margin:25px 0}em,a,section small{color:#ffab75}p{max-width:43ch}button{cursor:pointer;background:#ffab75;color:#111;border:1px solid #ffab75;padding:13px 18px;border-radius:28px}button+button{background:none;color:#eee}button:hover{background:white;color:#111}button:focus-visible,a:focus-visible{outline:3px double white;outline-offset:5px}#choices{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}article{background:#ede5d3;color:#201c17;transform:rotate(2deg);padding:7%;position:relative;box-shadow:9px 10px #8c4229}svg{width:100%;display:block;margin:20px 0;background:#201c17}strong{font:normal clamp(50px,6vw,90px)/1 Georgia;letter-spacing:-.06em}aside{border-top:2px dashed #746854;margin:22px -8.15% -8.15%;padding:6% 8%;background:radial-gradient(circle at left top,#111 11px,transparent 12px),radial-gradient(circle at right top,#111 11px,transparent 12px)}b{font: bold 16px monospace;text-transform:uppercase;border:2px solid;padding:6px;color:#923414;transform:rotate(-6deg)}summary{cursor:pointer;color:#ffab75}details{border-block:1px solid #57524e;padding:18px 0}details p{max-width:74ch}code{overflow-wrap:anywhere}footer{border:0}
+@media(max-width:800px){main{grid-template-columns:100%;padding:24px 0 30px;gap:14px}
+section{display:contents}section small{margin-top:14px}p,h1,#choices{margin:0}
+article{grid-row:5;display:grid;grid-template-columns:35% 1fr;gap:10px 16px;align-items:center;padding:15px;width:98%;margin:8px auto;transform:rotate(-1deg);box-shadow:5px 6px #8c4229}
+article .row{gap:7px}article small{font-size:11px;letter-spacing:.04em}
+article .row:first-child{grid-column:2}svg{grid-row:1/4;grid-column:1;height:100%;margin:0}
+aside{margin:0;padding:8px 0 0;background:none}strong{font-size:36px}b{font-size:12px;padding:3px}
+#choices button{padding:12px;font-size:13px}header{font-size:12px}h1{font-size:clamp(55px,13vw,95px)}}
+</style>
+<header><span>✳ Experience Design</span><span>Service study / Fiction</span></header>
+<main>
+<section>
+<small>North Dome &nbsp; · &nbsp; 19:08</small>
+<h1>Late to<br>the <em>stars.</em></h1>
+<div aria-live="polite" aria-atomic="true"><p id="story">Your train was late. The dome seals at 19:00. You have a paid ticket and one evening in town.</p></div>
+<div id="choices"><button>Scan my ticket</button><button>Ask the desk</button></div>
+<small>Design hypothesis</small>
+<p id="lesson">A closed door can feel like a lost payment. Can the entry screen explain what you still own?</p>
+</section>
+<article aria-label="Your ticket" aria-live="polite" aria-atomic="true">
+<div class="row"><small>North Dome<br>Planetarium</small><small>Admit one<br>ND / 047</small></div>
+<svg viewBox="0 0 440 265" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A ringed planet rising over an observatory">
+<defs>
+<pattern id="sky" width="97" height="83" patternUnits="userSpaceOnUse"><path stroke="#efe6cf" d="M16 20h6m-3-3v6M76 64h2M50 8h1M3 51h2M61 40h1"/></pattern>
+<pattern id="lines" width="4" height="6" patternUnits="userSpaceOnUse"><path stroke="#201c17" stroke-width="2" d="M0 1h4"/></pattern>
+</defs>
+<rect width="440" height="265" fill="url(#sky)"/>
+<g transform="rotate(-24 243 123)" fill="none" stroke="#ede5d3">
+<ellipse cx="243" cy="123" rx="199" ry="28"/><circle cx="243" cy="123" r="91" fill="#fa985d" stroke="none"/>
+<circle cx="243" cy="123" r="91" fill="url(#lines)" stroke="none"/>
+<path d="M44 123a199 28 0 0 0 398 0" stroke-width="6"/><path d="M32 123a211 35 0 0 0 422 0"/>
+</g>
+<path fill="#ede5d3" d="M0 248l64-17v-9h132v11l97 12 147-36v56H0M70 217a60 60 0 0 1 120 0h-40l-13-62-14 3 12 59Z"/>
+<path stroke="#ede5d3" stroke-width="10" d="M131 185l-16-57"/>
+</svg>
+<div class="row"><strong id="hour">19:00</strong><b id="stamp">Paid</b></div>
+<aside class="row"><small id="stub">Original entry</small><small>One night only</small></aside>
+</article>
+</main>
+<details><summary>Run this study with your agent</summary>
+<p>Experience Design turns a sticking point into a decision you can test. Try this brief after installing the skill.</p>
+<p>“Compare a missed-entry notice with one that offers a transfer. Ask a visitor to find a way in without paying again. Before they confirm, ask which show they hold. Record any mistaken answer or attempt to buy twice. Separate observations from guesses.”</p>
+</details>
+<footer><code>npx skills add gvastethecreator/experience-design</code><a href="https://github.com/gvastethecreator/experience-design">Read the skill ↗</a></footer>
+<script>
+const get=id=>document.getElementById(id)
+const states={
+start:[get('story').textContent,get('lesson').textContent,'19:00','Paid','Original entry',['Scan my ticket','scan'],['Ask the desk','desk']],
+scan:['The scanner says “Entry closed.” Your payment still covers a transfer tonight. The next show has space at 20:30.','Show the existing credit before offering a new booking. Otherwise a visitor might pay twice.','19:00','Closed','Transfer available',['Review transfer','review'],['Ask the desk','desk']],
+desk:['The host finds your payment and offers the 20:30 show. You can also keep the credit while you decide tonight.','The host can answer the question the scanner missed. Give both channels the same booking record.','19:00','Located','Credit intact',['Review transfer','review'],['Keep credit','credit']],
+review:['Move your paid seat to 20:30 for $0? Confirming replaces the old ticket. There is no seat on hold yet.','Ask which ticket will work before the visitor confirms. A preview can look like a receipt.','19:00','Pending','No change yet',['Confirm 20:30','done'],['Keep credit','credit']],
+credit:['You still have credit for tonight, but no seat. Return here with ND / 047 to check availability again.','Make the return path visible. A reference number only helps if the visitor knows where to use it.','—','Credit','No seat booked',['Check again','review'],['Start over','reset']],
+done:['You’re booked for 20:30. Show ND / 047 at the same door before it closes. Your old entry is void.','Check whether the visitor can name the new time and find the right ticket without help.','20:30','Reissued','Original entry void',['Start over','reset']]
+}
+function go(key){
+ if(key==='reset'){key='start'}
+ const s=states[key]
+ ;['story','lesson','hour','stamp','stub'].forEach((id,i)=>get(id).textContent=s[i])
+ get('choices').replaceChildren(...s.slice(5).map(([text,next])=>{
+ const btn=document.createElement('button')
+ btn.textContent=text
+ btn.onclick=()=>go(next)
+ return btn
+ }))
+ get('choices').firstChild.focus()
+}
+get('choices').firstChild.onclick=()=>go('scan')
+get('choices').lastChild.onclick=()=>go('desk')
+</script>
+</html>
