@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Explore the impact of a code change in a fictional checkout API. Maintain Code Map is an agent skill for mapping repository dependencies, callers and related tests.">
+  <title>Maintain Code Map — Trace a change through a repository</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="space-grotesk.woff2" crossorigin>
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="checkout.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <a class="skip" href="#target">Skip to the change target</a>
+  <header class="bar wrap">
+    <a href="#top" class="brand"><img alt="" src="mark.svg" width="40" height="40">Maintain Code Map</a>
+    <nav aria-label="Main">
+      <a href="#guide">Field guide</a>
+      <a href="https://github.com/gvastethecreator/code-map-skill">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="install" href="#install">Install skill <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <div class="lead">
+      <div class="eyebrow"><span class="crosshair" aria-hidden="true"></span>Agent skill &nbsp; / &nbsp; Change impact</div>
+      <h1><span id="question">What depends on</span> <span class="choose"><span id="name">Postgres</span><svg width="37" height="24" viewBox="0 0 37 24" aria-hidden="true"><path d="m3 4 15.5 15L34 4"/></svg><select aria-label="Change target" id="target"></select></span><span id="ending">?</span></h1>
+      <p>Pick a component to trace its callers, inspect the source, and find tests to review before an edit.</p>
+    </div>
+    <section class="sheet" aria-labelledby="repo">
+      <div class="board">
+        <div class="caption">
+          <h2 id="repo"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 17V4h6l2 3h8v10Z"/></svg>northstar-checkout</h2>
+          <span class="mini">Fictional repository</span>
+        </div>
+        <div id="plot">
+          <svg id="tracks" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+            <g id="routes"></g>
+          </svg>
+          <div id="nodes" role="group" aria-label="Select a module"></div>
+          <span class="pin tl" aria-hidden="true"></span><span class="pin tr" aria-hidden="true"></span>
+          <span class="pin bl" aria-hidden="true"></span><span class="pin br" aria-hidden="true"></span>
+        </div>
+        <div class="key">
+          <span><i class="target"></i>Selected</span><span><i class="lit"></i><span id="legend">Caller path</span></span><span><i class="dim"></i>Other link</span>
+          <span class="instruction">Arrows point to dependencies</span>
+        </div>
+      </div>
+      <aside class="inspector" aria-labelledby="focus">
+        <div class="identity">
+          <div class="mini"><span class="active-dot"></span><span id="kind"></span></div>
+          <h2 id="focus">Postgres</h2>
+          <code id="location"></code>
+        </div>
+        <div class="views" role="group" aria-label="Inspect selection">
+          <button data-view="impact" aria-pressed="true">Impact</button>
+          <button data-view="uses" aria-pressed="false">Uses</button>
+          <button data-view="tests" aria-pressed="false">Tests</button>
+        </div>
+        <p id="announcement" class="sr-only" role="status"></p>
+        <div id="report"></div>
+        <a class="jump" href="#evidence">Inspect connections <span aria-hidden="true">↓</span></a>
+      </aside>
+    </section>
+    <noscript>Enable JavaScript to navigate the checkout example. The source repository also includes a JSON copy of the graph.</noscript>
+    <div class="note">
+      <p>This illustration uses static relationships from the sample. A path shows what to inspect. It can’t confirm runtime behavior or test coverage.</p>
+      <a href="https://github.com/gvastethecreator/code-map-skill/blob/main/examples/checkout-api/codemap.json">Sample JSON ↗</a>
+    </div>
+    <section class="evidence" id="evidence" aria-labelledby="trail">
+      <div class="section-label"><span class="crosshair" aria-hidden="true"></span>Evidence</div>
+      <div class="ledger">
+        <h2 id="trail">Connections for <span id="subject">Postgres</span></h2>
+        <p>Each row shows where the sample records a direct relationship. Select either endpoint to follow it.</p>
+        <div class="table-head mini" aria-hidden="true"><span>From</span><span>Link</span><span>To</span><span>File / symbol</span></div>
+        <ul id="connections"></ul>
+        <a class="back" href="#target">See selection on map ↑</a>
+      </div>
+    </section>
+    <section id="guide" aria-labelledby="maps">
+      <div class="section-label"><span class="crosshair" aria-hidden="true"></span>Field guide</div>
+      <div>
+        <h2 id="maps">Keep the map current.</h2>
+        <div class="guide-body">
+          <div class="guide-copy">
+            <p>Before changing a shared module, ask your agent to check the map and follow the callers. Maintain Code Map reads the source and marks unresolved links as unknown.</p>
+            <p>When a route, queue, or service boundary moves, regenerate the map. Review the staged changes before publishing the four files together.</p>
+          </div>
+          <dl>
+            <div><dt>codemap.json</dt><dd>Graph and source evidence</dd></div>
+            <div><dt>codemap.md</dt><dd>Reading guide for agents</dd></div>
+            <div><dt>codemap.html</dt><dd>Interactive map for people</dd></div>
+            <div><dt>codemap.lock</dt><dd>Source and analyzer fingerprints</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section id="install" aria-labelledby="start">
+      <div class="section-label"><span class="crosshair" aria-hidden="true"></span>Install</div>
+      <div>
+        <h2 id="start">Map your own repository.</h2>
+        <div class="terminal">
+          <code id="command">npx skills add gvastethecreator/code-map-skill --skill maintain-code-map</code>
+          <button id="copy">Copy</button>
+        </div>
+        <p id="status" role="status"></p>
+        <p>You’ll need Python 3.11+, Git, and the skill’s syntax packages. <a href="https://github.com/gvastethecreator/code-map-skill#commands">Setup and commands ↗</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Maintain Code Map &nbsp; / &nbsp; MIT &nbsp; / &nbsp; <a href="https://github.com/gvastethecreator/code-map-skill">Source ↗</a></span>
+    <a href="https://github.com/gvastethecreator/code-map-skill#examples">More example maps ↗</a>
+  </footer>
+  <!-- Technical plates share a projection. The solid faces sit on the path intersections. -->
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <defs>
+      <g id="slab">
+        <path class="left" d="M4 43 40 61V74L4 56Z"/>
+        <path class="right" d="M40 61 76 43V56L40 74Z"/>
+        <path class="face" d="M4 43 40 25 76 43 40 61Z"/>
+        <path d="m9 50 6 3m4 2 3 1.5m39-1 9-4.5"/>
+      </g>
+      <g id="block">
+        <path class="left" d="M12 23 40 37V67L12 53Z"/>
+        <path class="right" d="M40 37 68 23V53L40 67Z"/>
+        <path class="face" d="M12 23 40 9 68 23 40 37Z"/>
+      </g>
+      <g id="edge-gateway">
+        <use href="#slab"/>
+        <path class="left" d="M15 44V16L24 20V49Z"/>
+        <path class="right" d="M24 49V20L53 6V34L45 38V19L32 25V45Z"/>
+        <path class="face" d="M15 16 44 2 53 6 24 20Z"/>
+        <path class="left" d="M32 26 37 29V34L32 37Z"/>
+        <path d="m37 37 16 8m-3-6 4 6-9 1"/>
+      </g>
+      <g id="checkout-api">
+        <use href="#slab"/>
+        <use href="#slab" transform="translate(0 -12)"/>
+        <use href="#slab" transform="translate(0 -24)"/>
+        <path d="m30 16-11 2 3 6m28-11 10 5-8 5M35 26l9-14"/>
+      </g>
+      <g id="catalog">
+        <use href="#slab"/>
+        <path class="left" d="M14 43V13L40 26V56Z"/>
+        <path class="face" d="M14 13 38 1 64 14 40 26Z"/>
+        <path class="right" d="M40 26 64 14V44L40 56Z"/>
+        <path d="M22 47V17L46 5M31 51V21L55 9m-38 14 2 1m7 3 2 1m6 3 2 1m8 1 16-8m-16 14 16-8"/>
+      </g>
+      <g id="pricing">
+        <use href="#slab"/>
+        <g transform="translate(0 -3)">
+          <path class="left" d="M10 43V34L36 47V56Z"/>
+          <path class="right" d="M36 47 65 15V24L36 56Z"/>
+          <path class="face" d="M10 34 39 2 65 15 36 47Z"/>
+          <path class="right" d="M32 17 40 8 56 16 48 25Z"/>
+          <path d="M27 23l3 1m3 2 3 1m3 2 3 1m-20-2 3 1m3 2 3 1m3 2 3 1m-20-2 14 7"/>
+        </g>
+      </g>
+      <g id="orders">
+        <use href="#slab"/>
+        <use href="#block" transform="translate(6 -3) scale(.85)"/>
+        <path d="M27 12 51 24V36L57 33V21L33 9M22 36l8 4m-8 0 5 2"/>
+      </g>
+      <g id="payments">
+        <use href="#slab"/>
+        <g transform="translate(1 -2)">
+          <path class="left" d="M11 32 48 50V56L11 38Z"/>
+          <path class="right" d="M48 50 69 39V45L48 56Z"/>
+          <path class="face" d="M11 32 32 21 69 39 48 50Z"/>
+          <path class="left" d="M10 17 47 35V41L10 23Z"/>
+          <path class="right" d="M47 35 68 24V30L47 41Z"/>
+          <path class="face" d="M10 17 31 6 68 24 47 35Z"/>
+          <path d="m23 11 37 18M21 17l10 5m4 2 4 2"/>
+        </g>
+      </g>
+      <g id="postgres">
+        <path class="right" d="M11 17V58A29 14 0 0 0 69 58V17Z"/>
+        <path class="left" d="M11 17V58Q13 70 40 72V17Z"/>
+        <ellipse class="face" cx="40" cy="17" rx="29" ry="14"/>
+        <ellipse cx="40" cy="17" rx="15" ry="7"/>
+        <path d="M11 31a29 14 0 0 0 58 0M11 45a29 14 0 0 0 58 0M20 31l5 2m-5 12 5 2m-5 12 5 2"/>
+      </g>
+      <g id="stripe">
+        <use href="#block"/>
+        <path d="m12 33 28 14 28-14M12 43 40 57 68 43M26 16l28 14m-21-17 28 14"/>
+      </g>
+    </defs>
+  </svg>
+</body>
+</html>

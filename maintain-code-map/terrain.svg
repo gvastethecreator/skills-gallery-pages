@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="hill" d="M-268 -184C-148 -234 -132 -187 -40 -213S75 -209 95 -133 226 -94 254 -19 217 75 130 92 102 208 19 200 -73 136 -161 121 -233 22 -273 -9 -358 -91 -268 -184Z"/>
+    <g id="contours" fill="none" stroke="#97938c" stroke-width="1">
+      <use href="#hill"/>
+      <use href="#hill" transform="translate(-2 -3) scale(.95 .94)"/>
+      <use href="#hill" transform="translate(-4 -6) scale(.90 .88)"/>
+      <use href="#hill" transform="translate(-6 -8) scale(.85 .82)"/>
+      <use href="#hill" transform="translate(-8 -11) scale(.80 .76)"/>
+      <use href="#hill" transform="translate(-11 -14) scale(.75 .70)"/>
+      <use href="#hill" transform="translate(-13 -18) scale(.70 .64)"/>
+      <use href="#hill" transform="translate(-16 -21) scale(.65 .58)"/>
+      <use href="#hill" transform="translate(-18 -24) scale(.60 .52)"/>
+      <use href="#hill" transform="translate(-21 -26) scale(.55 .46)"/>
+      <use href="#hill" transform="translate(-24 -29) scale(.50 .40)"/>
+      <use href="#hill" transform="translate(-26 -32) scale(.45 .34)"/>
+      <use href="#hill" transform="translate(-28 -34) scale(.4 .28)"/>
+      <use href="#hill" transform="translate(-30 -36) scale(.35 .22)"/>
+      <use href="#hill" transform="translate(-32 -38) scale(.3 .16)"/>
+    </g>
+  </defs>
+  <use href="#contours" transform="translate(81 -80) rotate(22) scale(1.55 1.11)"/>
+  <use href="#contours" transform="translate(223 676) rotate(-19) scale(1.62 1.24)"/>
+  <use href="#contours" transform="translate(1073 257) rotate(70) scale(1.37 1.62)"/>
+</svg>
