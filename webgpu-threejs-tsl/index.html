@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WebGPU Three.js TSL · Ceramic light</title><link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+body{background:#111;color:#eee;font:17px/1.5 system-ui;margin:auto;width:min(92%,1220px);padding:28px 0}header{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:16px monospace;color:#dfcaff}main{display:grid;grid-template-columns:56% 1fr;align-items:center}figure{margin:0;background:radial-gradient(ellipse,#372641,transparent 68%)}canvas{width:100%;display:block}h1{font:normal clamp(50px,6vw,88px)/1 Georgia;letter-spacing:-.045em;margin:32px 0 18px}section{padding:0 4%;min-width:0}label{display:block;margin:10px 0}output{float:right;color:#dfcaff}input{display:block;width:100%;height:44px;accent-color:#ceacff}nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button{font:bold 15px monospace;color:#eee;background:#252328;padding:13px;min-width:44px;cursor:pointer;border:1px solid #887f90;border-radius:6px}button[aria-pressed=true],#save{background:#dfcaff;color:#111}#desc{min-height:4.6em;color:#ddd}details{border-top:1px solid #555;padding:20px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#dfcaff}figcaption{text-align:center;font:14px monospace;color:#ccc}:focus-visible{outline:3px solid white;outline-offset:4px}@media(max-width:820px){main{display:block}figure{max-width:460px;margin:auto}section{padding:0}h1{margin-top:20px}}
+fieldset{border:0;margin:0;padding:0;min-width:0}button:disabled,input:disabled{opacity:.55;cursor:default}a{color:#dfcaff}canvas{aspect-ratio:1}footer{margin-bottom:28px;font:14px monospace}</style>
+<header><strong>WebGPU Three.js TSL</strong><span id="backend" role="status">Starting Three.js…</span></header>
+<main><figure><canvas width="520" height="520" id="stone" role="img" aria-label="A ridged ceramic ring lit in lilac and warm ivory"></canvas><figcaption id="caption">04 / FIRED PORCELAIN</figcaption></figure>
+<section><h1>Glaze in light</h1><p>Follow a surface normal through a material graph. Select a node to isolate its contribution.</p>
+<fieldset disabled id="controls"><nav aria-label="Material nodes"><button aria-pressed="false" aria-label="N · view normal">N</button>→<button aria-pressed="false">dot</button>→<button aria-pressed="false">pow</button>→<button aria-pressed="true">mix</button></nav>
+<p id="desc" aria-live="polite"></p>
+<label>Flute depth <output id="depth"></output><input id="relief" type="range" min="0" max="150" step="10" value="100"></label>
+<label>Light azimuth <output id="degrees"></output><input id="angle" type="range" min="-180" max="180" value="135"></label>
+<label>Falloff exponent <output id="power"></output><input id="curve" type="range" min="1" max="12" step=".5" value="3"></label>
+<button id="save">Save material study ↓</button></fieldset></section></main>
+<details><summary>Inspect the live TSL graph</summary>
+<p>The ring has flutes cut into its geometry. A directional light in view space shades those ridges. The material computes its own lighting, from plum in shadow to ivory at full intensity. The PNG captures the selected node on transparency.</p>
+<pre id="code"></pre></details>
+<footer>Three.js r187 · <a href="three/LICENSE" download="Three-MIT.txt">Download MIT license</a></footer>
+<script type="module">
+import('./glaze.js').catch(() => {
+ document.getElementById('backend').textContent='Could not load the local Three.js modules. Open this page over HTTPS in a modern browser.'
+})
+</script></html>
