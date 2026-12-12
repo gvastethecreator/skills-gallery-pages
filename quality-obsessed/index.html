@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quality Obsessed — The stale update</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 40px;max-width:1540px;background:#111;color:#eee;font:17px/1.5 Arial,sans-serif;--gold:#ffce43}header,footer,.rail,.pair{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header,footer,button,small,table,.rail{font:14px/1.5 monospace}header,footer{padding:22px 0}header{border-bottom:1px solid #555}header strong{font:700 21px Arial;letter-spacing:-.05em}a{color:var(--gold)}h1{font:500 clamp(48px,6.6vw,107px)/1 Arial;letter-spacing:-.07em;margin:36px 0 14px}h1 span{color:var(--gold)}p{max-width:65ch;margin:0 0 24px;color:#ccc}.bench{display:grid;grid-template-columns:1.4fr 1fr;border-block:1px solid #666}.trace{position:relative;background:radial-gradient(#434343 1px,transparent 1px) 0 0/17px 17px;display:flex;flex-direction:column;justify-content:space-between;padding:24px 3%;overflow:hidden}.rail{color:#ddd}.rail b{background:#eee;color:#111;padding:3px 10px}svg{width:100%;display:block}.readout{font:bold clamp(24px,3vw,49px)/1.1 Arial;letter-spacing:-.05em;color:var(--gold)}.panel{padding:30px 0 30px 3vw;border-left:1px solid #555}button{cursor:pointer;color:#eee;background:#242424;border:1px solid #666;padding:12px}button:hover{border-color:white}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.pair{gap:0}.pair button{flex:auto}button[aria-pressed=true]{background:#eee;color:#111}#run{background:var(--gold);color:#111;border:0;font-weight:bold;flex:1.6 0 auto}table{width:100%;margin:24px 0;border-collapse:collapse;text-align:left}th,td{padding:10px 0;border-bottom:1px solid #454545}th{font-weight:400;color:#bbb}td:last-child{text-align:right}tr.current{color:var(--gold)}#result{margin:22px 0 0;min-height:4.5em;color:#eee}#result[data-fail=true]{color:#ff937c}article{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:28px 0;border-bottom:1px solid #555}h2{margin:0;letter-spacing:-.045em;line-height:1.15}article p{margin:0}code{overflow-wrap:anywhere}
+@media(max-width:800px){.bench,article{grid-template-columns:100%}.panel{padding:20px 0;border:0}.trace{padding:16px 0}.rail,header,table{font-size:12px}.pair button{font-size:13px;padding:12px 8px}article{gap:12px}
+header{padding:12px 0;gap:5px}header strong{font-size:18px}header span{font-size:10px}
+h1{margin:18px 0 12px;font-size:clamp(40px,10vw,58px)}h1 span{display:block}
+main>p{margin-bottom:12px;font-size:16px}
+.trace{padding:10px 0}.trace svg{max-height:190px}.panel{padding:6px 0}
+table{margin:10px 0}td,th{padding:6px 0}.pair button{padding:11px 5px;font-size:12px;min-height:44px}
+#result{margin:12px 0;font-size:16px}
+}
+</style>
+<header><strong>Quality Obsessed</strong><span>LOCAL SIMULATION</span></header>
+<main>
+<h1>Delivered. <span>Then in transit?</span></h1>
+<p>Replay a late scan after delivery. Can an older update send a parcel back into transit?</p>
+<div class="bench">
+<div class="trace">
+<div class="rail"><b>PARCEL / 8F</b><span>Customer view</span></div>
+<svg viewBox="0 0 640 294" aria-label="Parcel route from depot through transit to home" role="img">
+<g stroke="#505050" fill="none" stroke-width="19"><path d="M-30 56L330 263H680M98 315L351 62H640M119 0L439 300M-30 163L336 163L519 -20M445 313L675 83"/></g>
+<path d="M65 220H201L312 109H553" fill="none" stroke="#eee" stroke-width="4" stroke-dasharray="9 9"/>
+<g fill="#111" stroke="#eee" stroke-width="3"><circle cx="65" cy="220" r="11"/><circle cx="312" cy="109" r="11"/><circle cx="553" cy="109" r="11"/></g>
+<g fill="#eee" font-family="monospace" font-size="21"><text x="30" y="268">DEPOT</text><text x="275" y="158">TRANSIT</text><text x="527" y="158">HOME</text></g>
+<g id="box" transform="translate(65 220)" stroke="#111" stroke-width="3" fill="#ffce43"><path d="M0 -8L-42 -30V-77L0 -98L42 -77V-30Z"/><path fill="#c08c19" d="M0 -8V-55L42 -77V-30Z"/><path fill="#ffe7a0" d="M-42 -77L0 -55L42 -77L0 -98Z"/><path d="M-23 -87L20 -66V-47" fill="none" stroke-width="8"/></g>
+</svg>
+<div class="rail"><span class="readout" id="status">At depot</span><span id="rev">REV 01</span></div>
+</div>
+<div class="panel">
+<div class="pair"><button id="old" aria-pressed="true">Last arrival wins</button><button id="fix" aria-pressed="false">Newest revision wins</button></div>
+<table><thead><tr><th>Arrival</th><th>Scan</th><th style="text-align:right">Decision</th></tr></thead>
+<tbody><tr><td>14:06</td><td>03 Delivered</td><td>Queued</td></tr><tr><td>14:07</td><td>02 In transit</td><td>Queued</td></tr></tbody></table>
+<div class="pair"><button id="run">Replay both</button><button id="step">Step once</button><button id="reset">Reset</button></div>
+<p id="result" role="status">Run the baseline, then switch rules and replay the same scans.</p>
+</div></div>
+<article><h2>What counts as proof?</h2><p>Accept the delivery and keep it through the delayed scan. The revision belongs to this parcel, so a higher number means fresher information. This case says nothing about missing revisions or other parcels.</p></article>
+<article><h2>Use the skill</h2><p>Give Quality Obsessed a real output and an outcome worth protecting. Ask it to capture the baseline, isolate the cause, change only the agreed surface and show the same case again.</p></article>
+</main>
+<footer><code>npx skills@1.5.15 add gvastethecreator/quality-obsessed</code><a href="https://github.com/gvastethecreator/quality-obsessed">Read the protocol ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),rows=document.querySelectorAll('tbody tr')
+const scans=[3,2],labels=['','At depot','In transit','Delivered'],coords=['','65 220','312 109','553 109']
+let index,rev,guard=false
+function display(message){
+ el('box').setAttribute('transform','translate('+coords[rev]+')')
+ el('status').textContent=labels[rev]
+ el('rev').textContent='REV 0'+rev
+ el('result').dataset.fail=index===2&&rev!==3
+ el('result').textContent=message
+ el('step').textContent=index===2?'Restart steps':'Step once'
+}
+function reset(){
+ index=0
+ rev=1
+ rows.forEach(r=>{r.className='';r.cells[2].textContent='Queued'})
+ display(guard?'Ready. Reject older revisions and check the final status.':'Run the baseline, then switch rules and replay the same scans.')
+}
+function next(){
+ if(index===2)reset()
+ const scan=scans[index],accepted=!guard||scan>rev
+ if(accepted)rev=scan
+ rows.forEach((r,i)=>r.classList.toggle('current',i===index))
+ rows[index++].cells[2].textContent=accepted?'Applied':'Ignored'
+ display(index===1?'Delivered. Revision 02 is still in the queue.':rev===3?'Pass · Delivered. The older scan was ignored. The customer still sees the handoff.':'Fail · In transit. Revision 02 replaced 03. Try “Newest revision wins” and replay both.')
+}
+el('step').onclick=next
+el('reset').onclick=reset
+el('run').onclick=()=>{reset();next();next()}
+for(const id of ['old','fix'])el(id).onclick=()=>{
+ guard=id==='fix'
+ el('old').setAttribute('aria-pressed',!guard)
+ el('fix').setAttribute('aria-pressed',guard)
+ reset()
+}
+reset()
+</script>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typeface Design · Oval No. 1</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;font:17px/1.45 Arial,sans-serif;margin:0;--butter:#f4eaa4;--rose:#e4a18e}main{max-width:1640px;margin:auto;padding:26px 4vw}header,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}h1{font:normal clamp(26px,3vw,48px)/1 Georgia;letter-spacing:-.05em;margin:0}header span,output,small,.bar{font:14px monospace}header span{color:var(--butter)}.stage{margin:32px 0 22px;background:#191918;position:relative;border-block:1px solid #656458}.bar{padding:16px 2%;color:#ccc}svg{width:100%;display:block}button,select{font:inherit;cursor:pointer;background:#111;color:inherit;border:1px solid #777;padding:12px 16px}button:hover,select:hover{border-color:#eee}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:5px}button[aria-pressed=true]{background:var(--rose);color:#111}form{display:flex;gap:3vw;align-items:center;flex-wrap:wrap}label{flex:1;min-width:180px}label span{display:flex;justify-content:space-between;align-items:center}output{color:var(--butter)}input{display:block;width:100%;accent-color:var(--butter);height:32px;margin:8px 0;cursor:ew-resize}select{display:block;margin-top:8px;width:100%}#save{background:var(--butter);color:#111;border:0;padding:17px 22px;font-weight:bold}#save:hover{background:white}article{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:38px;padding:30px 0;border-top:1px solid #666}h2{font:normal clamp(36px,5.2vw,82px)/.98 Georgia;letter-spacing:-.06em;margin:0}p{max-width:54ch;margin:0 0 18px;color:#ccc}footer{border-top:1px solid #666;padding:20px 0}footer p{margin:0}#detail{width:clamp(125px,15vw,200px);flex:none}aside{display:flex;align-items:center;gap:22px}#proof{position:relative}#proof .guides{pointer-events:none}#proof.clean .guides{display:none}
+@media(max-width:760px){article{grid-template-columns:100%;gap:22px}main{padding:18px 5vw}header{gap:10px}.stage{margin:20px -5vw}.bar{font-size:12px;padding:12px 5vw;gap:8px}label{min-width:44%}form{gap:14px}aside{gap:12px;font-size:15px}#save{width:100%}footer p{font-size:15px}button{padding:12px}#proof{min-height:135px}.bar button{min-height:44px}.bar{gap:6px}input{height:40px}}
+</style>
+<main>
+<header><h1>Typeface Design</h1><span>OVAL № 1 &nbsp; / &nbsp; DISPLAY ROMAN</span></header>
+<div class="stage">
+<div class="bar"><span>Four capitals · Optical proof</span><button id="guides" aria-pressed="true">Guides</button></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="proof" viewBox="0 0 1100 360" role="img" aria-label="OVAL lettering specimen">
+<rect id="paper" x="-200" width="1600" height="360" fill="#191918"/>
+<g class="guides" stroke="#88685d" stroke-width="1"><path d="M-200 60H1400M-200 300H1400"/><path d="M-200 180H1400" stroke-dasharray="3 7"/></g>
+<g id="letters" fill="#f4eaa4" fill-rule="evenodd">
+<path id="O" d="M112 -5C181 -5 224 41 224 120C224 196 182 245 112 245C41 245 0 197 0 120C0 43 43 -5 112 -5Z M99 7C67 7 55 47 61 121C67 193 87 233 125 233C159 233 169 190 163 119C157 46 136 7 99 7Z"/>
+<path id="V" d="M0 0H116V9Q86 10 94 33L149 177L198 39Q208 11 168 9V0H247V9Q222 12 211 43L138 241H112L28 32Q20 10 0 9Z"/>
+<path id="A" d="M0 240V231Q22 230 35 197L112 -1H139L222 207Q230 229 251 231V240H132V231Q164 230 156 207L141 167H61L49 201Q39 230 79 231V240Z M66 154H136L101 61Z"/>
+<path id="L" d="M0 0H126V9Q91 10 91 34V207Q91 228 111 228H123C163 228 182 196 197 154H207L199 240H0V231Q31 229 31 207V33Q31 11 0 9Z"/>
+</g>
+<g class="guides" id="bounds" stroke="#e4a18e" stroke-width="1" stroke-dasharray="4 6" fill="none"></g>
+</svg>
+<div class="bar"><span>Cap height 240 units</span><span id="gap"></span></div>
+</div>
+<form onsubmit="return false">
+<label>Proof string<select id="word"><option>OVAL</option><option>LAVA</option><option>VALO</option><option>VAVA</option></select></label>
+<label><span>Tracking <output aria-live="off" id="t" for="tracking"></output></span><input type="range" id="tracking" min="0" max="48" value="14"></label>
+<label><span>VA kerning <output aria-live="off" id="k" for="kern"></output></span><input type="range" id="kern" min="-65" max="20" value="-47"></label>
+<button id="resetProof" type="button">Reset</button>
+<button id="save" type="button">Take the SVG ↓</button>
+</form>
+<article>
+<h2>Space has<br> a shape, too.</h2>
+<div><p>Set VA kerning to zero. The diagonals leave a wedge of air. Pull them together until the gap feels like the one between O and V. Negative spacing lets the two outline boxes overlap. Try VAVA to check the rhythm.</p>
+<aside>
+<svg id="detail" viewBox="-10 -15 244 270" role="img" aria-label="O curve construction with control handles">
+<path id="outline" fill="#f4eaa4" fill-rule="evenodd"/>
+<g stroke="#e4a18e" fill="#e4a18e" stroke-width="2"><path d="M112 -5H181M224 120V41M99 7H67M61 121L55 47"/><circle cx="181" cy="-5" r="4"/><circle cx="224" cy="41" r="4"/><circle cx="67" cy="7" r="4"/><circle cx="55" cy="47" r="4"/></g>
+</svg>
+<p>The O extends five units above and below the flat letters. Its tilted counter gives the two sides different weights.</p></aside></div>
+</article>
+<footer><p>Four original glyphs. The SVG contains outlines, ready for a design brief.</p><button id="brief">Download font brief ↓</button></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const widths={O:224,V:247,A:251,L:207}
+const paths=Object.fromEntries(Object.keys(widths).map(ch=>[ch,el(ch).getAttribute('d')]))
+el('outline').setAttribute('d',paths.O)
+function shape(){
+ const word=el('word').value,t=+el('tracking').value,k=+el('kern').value
+ el('t').textContent=t
+ el('k').textContent=k
+ el('gap').textContent='VA spacing '+(t+k)+' units'
+ const letters=el('letters'),bounds=el('bounds')
+ letters.replaceChildren()
+ bounds.replaceChildren()
+ let x=0
+ for(let i=0;i<word.length;i++){
+ const ch=word[i]
+ if(i)x+=t+(word[i-1]==='V'&&ch==='A'?k:0)
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ path.setAttribute('d',paths[ch])
+ path.setAttribute('transform','translate('+x+' 60)')
+ letters.append(path)
+ const edge=path.cloneNode()
+ edge.setAttribute('d','M0 -25V265M'+widths[ch]+' -25V265')
+ bounds.append(edge)
+ x+=widths[ch]
+ }
+ const proof=el('proof')
+ proof.setAttribute('viewBox',[-40,0,x+80,360].join(' '))
+ proof.setAttribute('aria-label',word+' lettering specimen')
+}
+for(const id of ['tracking','kern','word'])el(id).oninput=shape
+el('guides').onclick=()=>el('guides').setAttribute('aria-pressed',!el('proof').classList.toggle('clean'))
+el('resetProof').onclick=()=>{document.querySelector('form').reset();el('proof').classList.remove('clean');el('guides').setAttribute('aria-pressed','true');shape()}
+function download(data,type,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([data],{type}))
+ a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+el('save').onclick=()=>{
+ const svg=el('proof').cloneNode(true)
+ svg.querySelectorAll('.guides').forEach(g=>g.remove())
+ svg.setAttribute('width',svg.viewBox.baseVal.width)
+ svg.setAttribute('height',360)
+ download(new XMLSerializer().serializeToString(svg),'image/svg+xml','oval-'+el('word').value+'.svg')
+}
+el('brief').onclick=()=>download([
+ 'Oval No. 1 / Display roman',
+ 'Build an original Latin display face for English exhibition titles, 48–120 px on desktop and mobile.',
+ 'Use the accompanying four outlines as a starting point. Confirm rights and naming before distribution.',
+ 'Proof '+el('word').value+' at a cap height of 240 units. Tracking '+el('tracking').value+' units. Additional VA adjustment '+el('kern').value+' units.',
+ 'Extend to A–Z, digits, spaces and headline punctuation. Check diagonal pairs and round overshoot at both target sizes.',
+ 'Deliver editable sources, a reproducible build, OTF and WOFF2, a license and a proof sheet with any remaining gaps.'
+].join('\n'),'text/plain','oval-brief.txt')
+shape()
+</script>
+</html>

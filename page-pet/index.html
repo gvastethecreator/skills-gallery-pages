@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page Pet · Mallow, the post moth</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#f7eee8;font:18px/1.45 Georgia,serif;--pink:#ffa7c8;--paper:#fff1d7;--ink:#271622}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{max-width:1240px;margin:auto;padding:22px 5vw}header b{font:bold 30px Georgia;letter-spacing:-.065em}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #aa8b9e;border-radius:50px;background:none;padding:11px 20px;font:600 15px Arial}button:hover{background:#43323a;color:white}a{color:var(--pink)}button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:5px}.sky{text-align:center;background:radial-gradient(ellipse at 50% 80%,#51253c 0,transparent 63%);padding:12px 0 0;overflow:hidden}h1{font:normal clamp(54px,7.4vw,118px)/1 Georgia;margin:0;letter-spacing:-.07em}h1 i{color:var(--pink)}p{margin:12px auto;max-width:50ch}.sky p{padding:0 20px}.flight{width:min(560px,100%);margin:auto;position:relative}.flight svg{display:block;width:100%;overflow:visible}.pose{display:none}.pose.active{display:block;transform-origin:240px 240px;animation:land .32s ease-out}.spark{fill:var(--pink)}.antenna{stroke:#ffa7c8;stroke-width:5}#rest{min-height:44px}button{-webkit-tap-highlight-color:transparent}@keyframes land{0%{transform:translateY(-6px) rotate(-2deg)}65%{transform:translateY(2px)}100%{transform:none}}@media(prefers-reduced-motion:reduce){.pose.active{animation:none}}
+form{max-width:870px;width:91%;margin:-10px auto 30px;position:relative;color:var(--ink);background:var(--paper);padding:clamp(20px,3vw,40px);border-radius:4px;box-shadow:0 5px #bb7c8f,0 10px #67364e}form:before{content:'';position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,#b5385d 0 14px,transparent 14px 28px)}.fields{display:grid;grid-template-columns:1fr 1.45fr;gap:5%}label{display:block;min-width:0;font:bold 14px/1.5 Arial;letter-spacing:.03em}input,textarea{display:block;width:100%;border:none;border-radius:0;padding:0 4px;background:repeating-linear-gradient(transparent 0 35px,#bfae9b 35px 36px);font:22px/36px Georgia;margin:9px 0}textarea{resize:vertical;min-height:108px}input:focus,textarea:focus{outline:2px solid #943256;outline-offset:4px}::placeholder{color:#785f60;opacity:1}.line{margin-top:16px;gap:12px}.line button{background:var(--ink);color:var(--paper);border:none}.line button:hover{background:#913456}.line button:focus-visible{outline-color:#913456}small,output,#status{font:14px/1.4 Arial}#status{flex:1;min-width:160px}output{display:block;text-align:right}footer{font:16px/1.5 Arial;color:#d5c9ce;align-items:start}footer p{margin:0;max-width:54ch}footer a{white-space:nowrap}details{max-width:790px;width:90%;margin:36px auto 0;border-block:1px solid #58414e;padding:18px 0}summary{cursor:pointer;color:var(--pink)}details p{margin:14px 0;max-width:70ch}code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:640px){.fields{grid-template-columns:100%;gap:8px}header{padding-block:14px}.sky p{font-size:16px}form{margin-top:-6px}.line button{width:100%}input,textarea{font-size:19px}.flight{max-width:370px}.sky h1{font-size:clamp(43px,11vw,64px)}}
+</style>
+<header><b>Page Pet</b><button id="rest">Let Mallow rest</button></header>
+<main>
+<div class="sky">
+<h1>Meet <i>Mallow.</i></h1>
+<p>A post moth for little notes. Pick a field and watch those wings. Save a thought for later.</p>
+<div class="flight">
+<svg viewBox="0 0 480 252" role="img" aria-label="Mallow, a rosy moth with curled antennae and envelope wings">
+<defs>
+<path id="star" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" class="spark" stroke="none"/>
+<g id="feet" fill="#291522"><path d="M208 217Q176 248 202 248H219L228 218M252 218L261 248H278Q304 248 272 217"/></g>
+<g id="side" stroke="#291522" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<use href="#feet"/>
+<path fill="#c64272" d="M184 181Q64 151 104 55Q160 33 215 118Z"/>
+<path fill="#ffa7c8" d="M243 143Q302 29 394 43Q425 135 320 168Q384 177 369 217Q293 243 251 204Z"/>
+<path fill="none" d="M279 142L367 75L342 134L303 123M307 188L342 202"/>
+<path fill="#fff1d7" d="M233 102C175 105 159 183 191 216C213 239 273 248 287 204Q307 160 269 123Z"/>
+<path class="antenna" fill="none" d="M179 91Q133 33 164 28Q183 27 175 44M232 83Q216 12 253 24Q268 34 251 41"/>
+<path fill="#fff1d7" d="M144 125Q142 78 193 68C250 52 288 81 279 131Q274 177 198 173Q140 169 144 125Z"/>
+<path fill="#291522" d="M154 125Q154 104 161 104Q169 106 166 127Q160 141 154 125M202 114Q202 96 214 98Q228 100 221 123Q218 135 208 129Z"/>
+<path fill="none" d="M175 139Q181 147 188 138M244 176Q239 201 209 202"/>
+<path fill="#c64272" stroke="none" d="M226 137q20 -13 26 0q-12 14 -26 0"/>
+</g>
+</defs>
+<g><use href="#star" x="54" y="127"/><use href="#star" x="426" y="186"/><use href="#star" x="103" y="218"/><use href="#star" x="340" y="33"/></g>
+<g stroke="#291522" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g id="idle" class="pose active">
+<use href="#feet"/>
+<path fill="#ffa7c8" d="M214 150Q136 28 64 67Q45 136 139 167Q71 186 107 222Q186 230 218 183L262 183Q294 230 373 222Q409 186 341 167Q435 136 416 67Q344 28 266 150Z"/>
+<path fill="none" d="M97 94L181 146L131 146ZM383 94L299 146L349 146ZM140 200L169 186M340 200L311 186"/>
+<path fill="#fff1d7" d="M240 110C155 110 153 239 240 238C327 239 325 110 240 110Z"/>
+<path class="antenna" fill="none" d="M218 86Q188 5 160 30Q150 50 174 48M262 86Q292 5 320 30Q330 50 306 48"/>
+<path fill="#fff1d7" d="M155 130C150 39 330 39 325 130C319 197 161 197 155 130Z"/>
+<path fill="#291522" d="M194 121C194 92 216 92 216 121S194 150 194 121M264 121C264 92 286 92 286 121S264 150 264 121"/>
+<path fill="none" d="M231 139Q240 149 249 139M200 181Q208 204 227 201M280 181Q272 204 253 201"/>
+<path stroke="#c64272" stroke-width="9" d="M179 141l9 2M301 141l-9 2"/>
+</g>
+<g id="left" class="pose"><use href="#side"/></g>
+<g id="right" class="pose"><use href="#side" transform="translate(480 0) scale(-1 1)"/></g>
+<g class="pose" id="saved">
+<use href="#feet"/>
+<path fill="#ffa7c8" d="M218 132Q155 0 78 25Q45 119 148 153Q91 158 95 197Q177 218 217 162H263Q303 218 385 197Q389 158 332 153Q435 119 402 25Q325 0 262 132Z"/>
+<path fill="none" d="M114 60L173 125L125 109ZM366 60L307 125L355 109ZM134 181L162 170M346 181L318 170"/>
+<path fill="#fff1d7" d="M188 107Q147 241 240 237Q333 241 292 107Z"/>
+<path class="antenna" fill="none" d="M215 76Q174 4 155 20Q139 39 165 38M265 76Q306 4 325 20Q341 39 315 38"/>
+<path fill="#fff1d7" d="M154 109C154 29 326 29 326 109C326 182 154 182 154 109Z"/>
+<path fill="none" d="M185 108Q200 82 217 108M263 108Q280 82 295 108"/>
+<path fill="#c64272" d="M225 121H255Q242 153 225 121"/>
+<path fill="#ffa7c8" d="M177 153H303V227H177Z"/><path fill="none" d="M177 153L240 198L303 153"/>
+<path fill="#fff1d7" d="M174 177Q206 177 195 195Q178 214 164 194ZM306 177Q274 177 285 195Q302 214 316 194Z"/>
+<use href="#star" x="51" y="49"/><use href="#star" x="439" y="60"/>
+</g>
+<g class="pose" id="sleep">
+<use href="#feet"/>
+<path fill="#ffa7c8" d="M240 160Q100 61 104 196Q122 244 240 238Q358 244 376 196Q380 61 240 160Z"/>
+<path class="antenna" fill="none" d="M204 142Q129 105 155 88Q170 78 171 100M276 142Q351 105 325 88Q310 78 309 100"/>
+<path fill="#fff1d7" d="M143 184C151 86 329 86 337 184Q341 235 240 235Q139 235 143 184Z"/>
+<path fill="none" d="M186 180Q201 195 215 180M265 180Q279 195 294 180M234 201H246"/>
+<path fill="#ffa7c8" d="M112 174Q211 194 240 238Q118 247 112 174M368 174Q269 194 240 238Q362 247 368 174"/>
+</g></g>
+</svg>
+</div></div>
+<form id="note">
+<div class="fields">
+<label>To<input id="to" maxlength="45" placeholder="Tomorrow’s me" autocomplete="off"></label>
+<label>Your note<textarea id="body" rows="3" maxlength="240" required placeholder="Remember the name of that tiny bookshop…"></textarea><output for="body" id="count" aria-live="off">240 left</output></label>
+</div>
+<div class="line"><span role="status" id="status">Stays on this page until you download it.</span><button>Save note .txt ↓</button></div>
+</form>
+<details><summary>Give your own page a companion</summary>
+<p>Mallow is a five-pose vector study. Page Pet makes full-character sprite packs with 25 gaze directions and 12 reactions. Preview them locally, then connect the poses to moments that matter in your interface.</p>
+<code>npx skills add gvastethecreator/page-pet-skill --skill page-pet</code></details>
+</main>
+<footer><p>Try a brief like “Give my writing app a quiet companion that looks toward the active field, celebrates an export and can go to sleep.”</p><a href="https://github.com/gvastethecreator/page-pet-skill">Explore Page Pet ↗</a></footer>
+<script>
+const get=id=>document.getElementById(id)
+let asleep=false,pose='idle'
+function show(next){
+ pose=next
+ document.querySelectorAll('.pose').forEach(g=>g.classList.toggle('active',g.id===(asleep?'sleep':pose)))
+}
+get('rest').onclick=()=>{
+ asleep=!asleep
+ get('rest').textContent=asleep?'Wake Mallow':'Let Mallow rest'
+ show(pose)
+}
+for(const id of ['to','body']){
+ const field=get(id),direction=id==='to'?'left':'right'
+ field.onfocus=()=>show(direction)
+ field.oninput=()=>{
+ show(direction)
+ get('body').setCustomValidity('')
+ get('count').textContent=(240-get('body').value.length)+' left'
+ get('status').textContent='Unsaved edits · Download to keep a copy.'
+ }
+}
+get('body').oninvalid=()=>{show('right');get('status').textContent='Write a note before saving.'}
+get('note').onsubmit=e=>{
+ e.preventDefault()
+ const body=get('body'),who=get('to').value.trim()
+ if(!body.value.trim()){
+ body.setCustomValidity('Write a few words first.')
+ body.reportValidity()
+ return
+ }
+ const a=document.createElement('a')
+ a.download='little-note.txt'
+ a.href=URL.createObjectURL(new Blob([(who?'To '+who+'\n\n':'')+body.value],{type:'text/plain;charset=utf-8'}))
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ show('saved')
+ get('status').textContent='Download requested. Your note is still editable.'
+}
+</script>
+</html>
