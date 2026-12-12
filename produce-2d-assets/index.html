@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produce 2D Assets | Mountain Mail</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#111;color:#eee;font:17px/1.5 Arial,sans-serif;width:min(92%,1360px)}header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;font:14px monospace;padding:24px 0}a{color:#f1f65a}main{display:grid;grid-template-columns:1.25fr 1fr;border-block:1px solid #565656}section{padding:5vw 0 5vw 4vw}aside{background:#e1dbc9;color:#191914;padding:6%;display:flex;flex-direction:column;justify-content:space-between;background-image:radial-gradient(#c8c1b0 1px,transparent 1px);background-size:7px 7px}h1{font:bold clamp(50px,7.3vw,118px)/.85 Arial;letter-spacing:-.087em;text-transform:uppercase;margin:20px 0 32px;transform:skewY(-5deg)}h1 span{color:#c63c24}strong{font: bold 14px monospace;border:2px solid;padding:6px}figure{margin:0;position:relative}svg{width:100%;display:block}figcaption{font:13px monospace;border-top:2px dashed;padding-top:14px}h2{font-size:clamp(35px,4vw,70px);letter-spacing:-.05em;line-height:1;margin:0 0 24px}summary{cursor:pointer;font:bold 18px Arial;padding:20px 0}details{border-top:1px solid #555;padding-bottom:12px}details p{margin-top:0}button{cursor:pointer;font:bold 15px monospace;border:none;padding:15px;color:#151511;background:#f1f65a}input{accent-color:#e8ee61}details label{display:flex;align-items:center;gap:8px;min-height:44px}button:disabled{background:#666;color:#ddd;cursor:default}output{display:block;font:14px/1.6 monospace;margin:14px 0;color:#f1f65a;overflow-wrap:anywhere}code{overflow-wrap:anywhere}article{max-width:800px;padding:42px 0}footer{border-top:1px solid #555}@media(max-width:820px){main{display:block}section{padding:35px 0}h1{font-size:13vw}aside{padding:5%}.line{padding:10px 0}}
+:focus-visible{outline:3px solid #ffd490;outline-offset:3px}input[type=checkbox]{width:18px;height:18px;accent-color:#fec984}@media(max-width:760px){label{min-height:44px;align-content:center}input[type=range]{min-height:36px}button,select{min-height:44px}}
+</style>
+<header>PRODUCE 2D ASSETS <a href="https://github.com/gvastethecreator/spritesheet-expert-skill#install">Install the skill ↗</a></header>
+<main><aside><div class="line"><strong>FIELD ISSUE 04</strong> ALPINE POST</div>
+<h1>Mountain<br><span>Mail</span></h1>
+<figure>
+<svg id="sheet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" style="height:auto" role="img" aria-label="Screen printed mailbag, air letter, and two states of a mountain dispatch button">
+<g stroke="#231f18" stroke-linejoin="round" stroke-width="8">
+<g id="bag" transform="translate(16 18) rotate(-9 132 126)">
+<path fill="none" stroke-width="22" d="M34 140C22-38 230-17 228 129"/>
+<path fill="#bf442b" d="M22 97H237L253 230H9Z"/>
+<path fill="#ed6940" d="M17 84H244L229 168L133 189L27 166Z"/>
+<path fill="#f7d464" d="M52 148H82V211H52ZM183 148H213V211H183Z"/>
+<circle cx="132" cy="126" r="33" fill="#f7e3b5"/>
+<path fill="#231f18" stroke="none" d="M107 138L127 108L137 123L144 116L158 138Z"/>
+<path stroke="#f8c895" stroke-dasharray="8 7" stroke-width="3" d="M31 99H230M32 218H228"/></g>
+<g id="letter" transform="translate(316 49) rotate(12 130 90)">
+<rect x="10" y="13" width="250" height="169" rx="6" fill="#fff0c5"/>
+<path fill="#e8b954" d="M12 179L135 77L258 179Z"/>
+<path fill="#f9df9c" d="M12 16L135 127L258 16Z"/>
+<path stroke="#c93f27" stroke-width="10" stroke-dasharray="16 12" d="M24 28H245M24 166H245"/>
+<circle cx="135" cy="109" r="31" fill="#e65832"/>
+<path stroke="#ffe4a4" stroke-width="6" fill="none" d="M115 118L131 97L139 108L145 103L156 118"/></g>
+<g id="ready" transform="translate(17 303)"><rect width="264" height="96" rx="46" fill="#221e19"/><rect width="264" height="82" rx="40" fill="#f8d352"/>
+<path fill="none" stroke-width="12" d="M75 41H188M157 16L188 41L157 66"/><path d="M48 32V50"/></g>
+<g id="pressed" transform="translate(319 303)"><rect width="264" height="96" rx="46" fill="#221e19"/><rect y="10" width="264" height="82" rx="40" fill="#e4562e"/>
+<path fill="none" stroke="#fff2cd" stroke-width="12" d="M75 51H188M157 26L188 51L157 76"/><path stroke="#fff2cd" d="M48 42V60"/></g>
+</g></svg>
+<figcaption>PLATE 01 &nbsp; / &nbsp; PICKUPS + DISPATCH CONTROL</figcaption></figure></aside>
+<section><h2>One route.<br>Two asset families.</h2>
+<p>Pack a courier game for a tiny mountain town. Follow a delivery from brief to handoff.</p>
+<details open><summary>01 &nbsp; Freeze the brief</summary>Collect a satchel and a letter. Dispatch mail with one control in default and pressed states. Keep the same heavy ink, warm paper and summit mark across both families.</details>
+<details open><summary>02 &nbsp; Test the handoff</summary><p>Leave out a state to see why a complete pickup set can still hold up delivery.</p>
+<label><input id="include" type="checkbox" checked> Include pressed state</label>
+<output id="result" aria-live="polite"></output>
+<button id="save" disabled>Download SVG plate ↓</button> <button id="record" disabled>Receipt ↓</button></details>
+<details><summary>03 &nbsp; Prepare production</summary>The plate is a vector study. The receipt lists bounds and a SHA-256 of the SVG. For a production pack, validate actual raster sources with each bundled workflow and pin the resulting reports in <code>asset-pack.json</code>.</details>
+</section></main>
+<article><h2>Check the whole shipment.</h2>Produce 2D Assets coordinates owners, required variants and dependencies across sprites, props, backgrounds, UI and mockups. Inspect family proof before declaring any media representative. The local plate check covers inventory and geometry only.
+<p><a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/HEAD/SKILLS/produce-2d-assets">Explore the bundled workflows ↗</a></p></article>
+<footer>Original print study · Cristian · <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/blob/HEAD/LICENSE">MIT license</a></footer>
+<script>
+const by=id=>document.getElementById(id),art=by('sheet'),out=by('result')
+let plate,receipt,revision=0
+async function inspect(){
+const ticket=++revision,complete=by('include').checked
+by('save').disabled=by('record').disabled=true
+by('pressed').style.display=complete?'':'none'
+if(!complete){out.value='Held · pickups 2/2 · UI 1/2 · missing pressed';return}
+let bounds={}
+for(let id of ['bag','letter','ready','pressed']){
+let part=by(id),b=part.getBBox(),m=part.transform.baseVal.consolidate().matrix
+let points=[b.x,b.x+b.width].flatMap(x=>[b.y,b.y+b.height].map(y=>new DOMPoint(x,y).matrixTransform(m)))
+let xs=points.map(p=>p.x),ys=points.map(p=>p.y)
+bounds[id]=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]
+if(!b.width||!b.height||points.some(p=>p.x<0||p.x>600||p.y<0||p.y>420)){out.value='Check bounds · '+id;return}
+}
+plate=new Blob([new XMLSerializer().serializeToString(art)],{type:'image/svg+xml'})
+by('save').disabled=false
+out.value='Pickups 2/2 · UI 2/2 · geometry inside plate'
+if(!globalThis.crypto?.subtle){out.value+=' · receipt requires HTTPS';return}
+let digest=await crypto.subtle.digest('SHA-256',await plate.arrayBuffer())
+if(ticket!==revision)return
+let sha256=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('')
+receipt=new Blob([JSON.stringify({file:'mountain-mail.svg',study:true,license:'MIT',author:'Cristian',bounds,sha256},null,2)],{type:'application/json'})
+by('record').disabled=false
+}
+function save(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+by('save').onclick=()=>save(plate,'mountain-mail.svg')
+by('record').onclick=()=>save(receipt,'receipt.json')
+by('include').onchange=inspect
+inspect()
+</script></html>

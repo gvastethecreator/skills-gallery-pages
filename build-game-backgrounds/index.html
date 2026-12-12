@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Game Backgrounds — The night nursery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111;color:#eee;font:17px/1.5 system-ui}header,nav,footer{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;padding:22px 5vw}header,nav,small{font:14px monospace;letter-spacing:.04em}a,input,small{color:#ffcf85;accent-color:#ffcf85}figure{position:relative;margin:0;overflow:hidden;background:#301e34}svg{display:block;width:100%;height:max(475px,50vw)}figcaption{position:absolute;top:8%;left:5%;text-shadow:0 2px 14px #201423}h1{font:normal clamp(50px,6.6vw,115px)/.92 Georgia;margin:16px 0;letter-spacing:-.055em}nav{background:#211d21}nav label{display:flex;align-items:center;gap:7px}nav label:first-child{display:flex;gap:15px;align-items:center;flex:auto}input[type=range]{flex:auto;min-width:70px}article{max-width:980px;margin:65px auto;padding:0 5vw}h2{font:38px Georgia}footer{border-top:1px solid #444;font-size:14px}code{overflow-wrap:anywhere}#guide{display:none}body:has(#safe:checked) #guide{display:block}body:has(#tone:checked) svg{filter:grayscale(1)}@media(max-width:650px){svg{height:410px}figcaption{top:4%}h1{font-size:43px}header{font-size:12px}}
+:focus-visible{outline:3px solid #ffd67f;outline-offset:4px}@media(max-width:760px){input[type=range]{min-height:36px}label{min-height:44px;align-content:center}button,select{min-height:44px}}
+</style>
+<header>Build Game Backgrounds <a href="https://github.com/gvastethecreator/spritesheet-expert-skill#install">Install the skill ↗</a></header>
+<figure>
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A golden glasshouse raised over a misty forest beneath a harvest moon">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#231727"/><stop offset=".48" stop-color="#995567"/><stop offset=".72" stop-color="#f7a373"/><stop offset="1" stop-color="#533246"/></linearGradient>
+<linearGradient id="lit" x2="0" y2="1"><stop stop-color="#bd5742"/><stop offset=".55" stop-color="#ffe394"/><stop offset="1" stop-color="#f18c49"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ffbc58" stop-opacity=".65"/><stop offset="1" stop-color="#ffa764" stop-opacity="0"/></radialGradient>
+<pattern id="stars" width="173" height="121" patternUnits="userSpaceOnUse"><path fill="#ffdfb4" d="M37 20l1 5 4 1-4 1-1 5-1-5-4-1 4-1zM99 80h2v2h-2zM142 42h1v1h-1zM8 109h2v2H8z"/></pattern>
+<path id="fir" d="M0 0l-9 37 5-2-14 25 10-3-19 30 14-4-22 33 30-7v38H5v-38l30 7-23-36 14 6L8 55l10 6L4 34l6 4z"/>
+<pattern id="wood" width="132" height="195" y="320" patternUnits="userSpaceOnUse"><g fill="#462638"><use href="#fir" x="36" y="21"/><use href="#fir" transform="translate(95 3) scale(1.12)"/><path d="M0 133H132V195H0z"/></g></pattern>
+<g id="leaf"><path d="M0 0Q-23-52 12-96Q38-58 0 0M0 0Q-9-40-60-47Q-48-9 0 0M0 0Q15-51 60-54Q46-12 0 0"/><path d="M0 0L10-74M0 0L45-44M0 0L-41-37" stroke="#ffcd81" opacity=".27" fill="none"/></g>
+<pattern id="rail" width="25" height="32" patternUnits="userSpaceOnUse"><path d="M1 0V32" stroke="#331e28" stroke-width="3"/></pattern>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/><path fill="url(#stars)" d="M0 0H1200V290H0z"/>
+<circle cx="895" cy="147" r="215" fill="url(#halo)"/><circle cx="895" cy="147" r="86" fill="#ffe3ac"/>
+<g id="far"><path fill="#794158" d="M-100 200L134 322 315 236 446 326 690 190 840 312 1135 160 1300 260V600H-100Z"/>
+<path fill="#ffbe99" opacity=".44" d="M120 327L686 287 475 318 860 324 180 370ZM780 196L1240 155 1050 190Z"/>
+<path fill="url(#wood)" d="M-100 320H1300V600H-100z"/></g>
+<g id="mid" transform="translate(715 0)">
+<circle cy="315" r="212" fill="url(#halo)"/>
+<g stroke="#311e29" stroke-width="9" fill="none"><path d="M-108 600V390L100 590V390L-103 582M-158 390H164M-151 390L-95 463M147 390L96 460M0 225V149"/></g>
+<circle cy="154" r="8" fill="#ffca75"/>
+<path fill="url(#lit)" stroke="#311e29" stroke-width="7" d="M-129 386V282L-85 255Q-80 204 0 178Q80 204 85 255L129 282V386Z"/>
+<path stroke="#4f2830" stroke-width="4" fill="none" d="M-129 282H129M-85 255H85M-85 386V255M85 255V386M0 178Q-46 204-46 255V386M0 178Q46 204 46 255V386M0 178V386M-129 318H129"/>
+<g fill="#643332"><use href="#leaf" x="-71" y="383"/><use href="#leaf" transform="translate(66 385) scale(.88)"/><use href="#leaf" transform="translate(22 385) scale(.5)"/></g>
+<path fill="url(#rail)" d="M-157 353H157V387H-157z"/><path stroke="#301b27" stroke-width="4" d="M-157 353H157M-157 382H157"/>
+</g>
+<g id="near" fill="#241721"><path d="M-300 433H1500V458H-300zM-300 510Q40 400 345 504T940 484T1500 498V650H-300Z"/><path stroke="#ffb767" stroke-width="4" d="M-300 432H1500"/><use href="#leaf" transform="translate(301 520) scale(1.6)"/><use href="#leaf" transform="translate(1040 508) scale(2.6)"/><use href="#leaf" transform="translate(945 563) rotate(-35) scale(1.6)"/><use href="#leaf" transform="translate(464 580) scale(.84)"/></g>
+<path fill="#fff6c2" stroke="#231522" stroke-width="4" d="M589 431L585 411 600 394 615 411 611 431Z"/>
+<g id="guide" stroke="white" stroke-dasharray="7 5" fill="none" stroke-width="2"><rect x="474" y="361" width="252" height="71"/><path d="M0 324H1200"/></g>
+</svg>
+<figcaption><small>FIELD STUDY &nbsp; / &nbsp; 01</small><h1>The night<br>nursery</h1></figcaption></figure>
+<nav aria-label="Panorama"><label>Pan <input id="pan" type="range" min="-150" max="150" value="0"><output id="pos">0</output></label><label><input id="safe" type="checkbox"> Framing guides</label><label><input id="tone" type="checkbox"> Value check</label></nav>
+<article><h2>Keep the little lantern in sight.</h2>Pan across the canopy. Does the ivory marker disappear against a lit window? Switch to grayscale and watch the dashed play area below the horizon at 54%. The sky stays still while the ridge, nursery and walkway travel at 0.25, 0.6 and 1× camera speed.
+<p>Build Game Backgrounds turns approved full-canvas layers into a portable raster pack. Record depth, camera limits, source hashes and repeat settings in <code>background-pack.json</code>. The validator checks layer order and wrap edges, then renders a composite and horizontal scroll GIF. Inspect vertical moves in your game.</p>
+<a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/HEAD/SKILLS/build-game-backgrounds">Open the workflow and schema ↗</a></article>
+<footer>Original vector study · Cristian · MIT <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/blob/HEAD/LICENSE">License</a></footer>
+<script>
+document.querySelector('#pan').oninput=function(){
+let x=Number(this.value);document.querySelector('#pos').value=x;
+for(let [id,v] of [['far',-.25*x],['mid',(innerWidth<=650?670:715)-.6*x],['near',-x]])document.getElementById(id).setAttribute('transform','translate('+v+' 0)')
+}
+addEventListener('resize',()=>document.querySelector('#pan').oninput());document.querySelector('#pan').oninput()
+</script></html>

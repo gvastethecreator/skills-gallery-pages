@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spritesheet Expert · Pip’s first leap</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;font:17px/1.55 system-ui;margin:0 auto;width:min(92%,1300px)}header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:21px 0;font:14px monospace}header{border-bottom:1px solid #555}a{color:#e8a0ee}main{display:grid;grid-template-columns:43% 57%;align-items:center;padding:35px 0}h1{font:bold clamp(65px,8.4vw,132px)/.87 Georgia;letter-spacing:-.08em;margin:16px 0 30px}em{color:#eeaded}small{font:14px monospace;letter-spacing:.1em}p{max-width:430px}figure{margin:0;position:relative;background:radial-gradient(ellipse at 50% 47%,#674268,#332237 64%,#201821);border-radius:50% 50% 0 0;overflow:hidden}figure svg{display:block;width:100%;height:clamp(380px,36vw,530px)}figcaption{text-align:center;position:absolute;bottom:3%;width:100%;font:14px monospace;color:#ffdfb7}button,select{background:#282428;color:#eee;font:bold 15px monospace;border:1px solid #675867;border-radius:5px;padding:12px;cursor:pointer}button:hover,button[aria-current=true]{border-color:#ffdf96;background:#48364a}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffc6ff;outline-offset:2px}#play,#download{background:#ffd883;color:#211522}input{accent-color:#eeaded}#strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}#strip button{padding:3px;font-size:12px;min-width:0}#strip svg{display:block;width:100%}article{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:40px 0}h2{font:34px Georgia;margin:0 0 16px}footer{border-top:1px solid #555}body:has(#hide:checked) #marks{display:none}@media(max-width:760px){main,article{display:block}main{padding:20px 0}h1{font-size:15vw}h1 br{display:none}figure svg{height:310px}#strip{grid-template-columns:repeat(4,1fr)}article div{margin-bottom:24px}.controls{justify-content:flex-start}label{padding:6px 0}}
+:focus-visible{outline:3px solid #ffd490;outline-offset:3px}input[type=checkbox]{width:18px;height:18px;accent-color:#fec984}@media(max-width:760px){label{min-height:44px;align-content:center}input[type=range]{min-height:36px}button,select{min-height:44px}}
+</style>
+<header>SPRITESHEET EXPERT <a href="https://github.com/gvastethecreator/spritesheet-expert-skill#install">Install the skill ↗</a></header>
+<main><section><small>ANIMATION LANE &nbsp; / &nbsp; 01</small><h1>Pip’s<br> first<br> <em>leap.</em></h1>
+<p>Eight drawings of a long-eared dust bunny. Watch the feet plant, the ears lag behind and the body settle back onto the line.</p>
+<button id="play">Play</button> <button id="step">Step →</button></section>
+<figure><svg viewBox="0 0 200 180" role="img" aria-label="Pip jumps above a fixed crosshair and returns to the same patch of ground">
+<path fill="#ffd8a5" d="M35 61l2 6 5 2-5 2-2 6-2-6-5-2 5-2zM165 90l1 5 5 1-5 1-1 5-1-5-5-1 5-1zM143 26l1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"/>
+<ellipse id="shadow" cx="100" cy="148" rx="36" ry="5" fill="#1b1122"/>
+<g id="live"></g>
+<path id="marks" fill="none" stroke="#fbd888" stroke-width=".7" stroke-dasharray="3 2" d="M0 148H200M100 137V158"/></svg>
+<figcaption id="read" aria-live="off"></figcaption></figure></main>
+<div id="strip" role="group" aria-label="Select a pose"></div>
+<div class="controls">
+<label>Timing <select id="tempo"><option value="1">Natural</option><option value="2">Half speed</option><option value="0">Even holds</option></select></label>
+<label><input id="bad" type="checkbox"> Simulate pivot drift</label>
+<label><input id="hide" type="checkbox"> Hide guides</label>
+<button id="download">PNG atlas ↓</button></div>
+<output id="status"></output>
+<article><div><h2>Read the landing.</h2>Turn on pivot drift and step between contact and recovery. A few misplaced pixels make planted feet slide. Try even holds and compare the pause at the top. The preview settings leave the exported row intact.</div>
+<div><h2>One row, eight cells.</h2>Use 160 × 180 px cells, left to right, with the origin at (80, 148). The row is a study for the animation workflow. For production, record frame rectangles and timing, check the loop in motion and run the pre-package gate.
+<p><a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/HEAD/SKILLS/spritesheet-expert">Explore all four workflow lanes ↗</a></p></div></article>
+<footer>Original character and frames · Cristian · <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/blob/HEAD/LICENSE">MIT license</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+// Each pose carries its own silhouette, ears, eye, trail foot and leading foot.
+const frames=[
+['Rest',460,'M45 127C36 104 56 82 83 81C112 79 132 100 121 125Q110 147 66 144Q50 143 45 127Z','M64 90Q38 45 55 44Q69 45 80 86M83 85Q81 38 97 43Q110 48 99 88',98,104,58,143,100,143],
+['Coil',130,'M33 131C33 108 64 102 84 102C113 99 145 117 128 136Q111 148 61 144Q35 144 33 131Z','M65 110Q14 93 24 80Q31 72 83 104M79 105Q42 72 56 68Q67 63 96 106',108,121,58,143,100,143],
+['Push',70,'M52 125C51 105 66 68 91 65C116 61 132 87 116 108L82 139Q57 148 52 125Z','M77 79Q26 71 37 56Q48 48 92 69M88 71Q55 39 70 35Q79 31 105 70',105,84,60,143,107,119],
+['Rise',85,'M53 87C48 57 65 34 92 34C121 35 129 62 113 86Q94 110 71 108Q56 105 53 87Z','M75 44Q26 59 28 43Q29 31 88 35M86 37Q43 22 56 13Q65 7 102 38',102,55,61,111,105,96],
+['Float',135,'M41 66C39 46 61 30 86 31C117 29 134 55 119 73C99 94 47 91 41 66Z','M72 39Q21 34 33 18Q42 9 86 34M86 34Q58 7 78 6Q90 6 102 35',103,51,48,81,119,76],
+['Fall',85,'M49 96C52 71 72 57 93 60C118 62 129 89 119 107Q106 129 73 120Q46 117 49 96Z','M73 70Q44 22 61 20Q72 19 87 64M88 65Q89 14 104 20Q117 27 103 66',103,85,58,124,112,126],
+['Contact',85,'M30 129C28 110 53 104 78 105C113 103 140 117 132 133Q127 146 71 144Q35 146 30 129Z','M65 111Q28 76 43 71Q56 68 82 108M83 107Q72 65 88 70Q98 74 99 108',108,123,58,143,100,143],
+['Recover',125,'M41 126C39 100 60 87 85 87C116 85 134 108 121 130Q107 148 65 144Q45 142 41 126Z','M65 95Q22 70 36 60Q47 53 82 90M84 90Q53 51 70 49Q83 46 99 92',100,108,58,143,100,143]
+]
+function pose(i){
+const [,,body,ears,x,y,l,h,r,k]=frames[i]
+return '<g stroke="#31182d" stroke-width="3" stroke-linejoin="round" fill="#ffd483">'+
+'<path fill="#dc785d" d="'+ears+'"/><circle cx="'+(l-([1,6].includes(i)?30:14))+'" cy="'+(h-21)+'" r="11" fill="#fff0cb"/>'+
+'<path stroke-width="10" stroke-linecap="round" stroke="#e58a5a" d="M'+l+' '+h+'l10 -15M'+r+' '+k+'l-10 -15"/><path d="'+body+'"/>'+
+'<path stroke-width="6" stroke-linecap="round" stroke="#e58a5a" d="M'+l+' '+h+'l8 -9M'+r+' '+k+'l-8 -9"/><g fill="#f39b72"><ellipse cx="'+l+'" cy="'+h+'" rx="12" ry="3.5"/><ellipse cx="'+r+'" cy="'+k+'" rx="12" ry="3.5"/></g>'+
+'<g transform="translate('+x+' '+y+')"><path fill="#fff0c9" stroke="none" d="M-27 8Q-11-5 1 5Q17-3 19 9Q11 26-13 22Z"/>'+
+(i===1||i===6?'<path d="M-6 0Q0 4 5 0" fill="none"/>':'<ellipse rx="4" ry="6" fill="#31182d"/><circle cx="1" cy="-2" r="2" stroke="none" fill="white"/>')+
+'<path d="M11 7l4 2 3-3M-39 2q-8 14-19 4" fill="none" stroke-linecap="round"/><ellipse cx="-12" cy="7" rx="6" ry="3" stroke="none" fill="#ed8561"/></g></g>'
+}
+let index=0,running=false,timer
+const cells=frames.map(([name,ms],i)=>{
+let b=document.createElement('button')
+b.innerHTML='<svg viewBox="0 0 160 180" aria-hidden="true">'+pose(i)+'</svg>'+name
+b.onclick=()=>{running=false;index=i;paint()}
+el('strip').append(b);return b
+})
+function paint(){
+clearTimeout(timer)
+let ms=+el('tempo').value*frames[index][1]||125
+el('live').innerHTML=pose(index)
+el('live').setAttribute('transform','translate('+(20+(el('bad').checked?[0,8,-4,7,-6,3,-9,6][index]:0))+' 0)')
+el('shadow').setAttribute('rx',[36,44,28,20,16,25,46,38][index])
+el('read').textContent='0'+(index+1)+' / '+frames[index][0]+' · '+ms+' ms'
+cells.forEach((b,i)=>b.setAttribute('aria-current',index===i))
+el('play').textContent=running?'Pause':'Play'
+if(running)timer=setTimeout(()=>{index=(index+1)%8;paint()},ms)
+}
+el('play').onclick=()=>{running=!running;paint()}
+el('step').onclick=()=>{running=false;index=(index+1)%8;paint()}
+el('bad').onchange=el('tempo').onchange=paint
+el('download').onclick=async()=>{
+try{
+let row='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="180">'+frames.map((_,i)=>'<g transform="translate('+160*i+' 0)">'+pose(i)+'</g>').join('')+'</svg>'
+let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(row);await img.decode()
+let c=document.createElement('canvas');c.width=1280;c.height=180;c.getContext('2d').drawImage(img,0,0)
+let a=document.createElement('a');a.download='pip-leap.png';a.href=c.toDataURL();a.click()
+el('status').value='Natural holds (ms) · '+frames.map(f=>f[1]).join(' / ')
+}catch{el('status').value='Unable to rasterize this row in your browser.'}
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+motion.addEventListener('change',e=>{if(e.matches){running=false;paint()}})
+running=!motion.matches
+paint()
+</script></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Game UI Kits | Relay 09</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;font:17px/1.55 Arial,sans-serif;margin:0}header,footer,main,article{width:min(90%,1350px);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{padding:26px 0;border-bottom:1px solid #555;font:14px monospace}a{color:#ff906f}main{display:grid;grid-template-columns:38% 58%;gap:4%;align-items:center;padding:4vw 0;background:radial-gradient(ellipse at 74% 50%,#45231b,transparent 58%)}h1{font:1000 clamp(55px,7vw,115px)/.88 Arial;letter-spacing:-.08em;text-transform:uppercase;margin:24px 0}em{color:#ff734b;font-style:normal}small,label,output{font: bold 14px monospace;letter-spacing:.06em;color:#fbae8b}section{min-width:0}aside{margin:auto;width:100%;border:32px solid transparent;border-image:url(frame.svg) 32 fill stretch;padding:clamp(6px,2vw,28px);filter:drop-shadow(0 12px 0 #080808);font:16px monospace}svg{display:block;background:#241e10;border:4px solid #090909;border-radius:12px;width:100%;margin:20px 0}button{font:bold 17px monospace;cursor:pointer;min-height:48px;background:#e6dbc9;color:#171514;border:2px solid #090909;box-shadow:0 5px #87776a;border-radius:8px;flex:1}button:hover:enabled{background:#fff}button[aria-pressed=true]:hover{background:#ff9879}button[aria-pressed=true]{background:#ff7951;box-shadow:0 5px #913521}button:active:enabled{transform:translateY(4px);box-shadow:none}button:disabled{background:#433c38;color:#c2b9ac;box-shadow:0 4px #090909;cursor:default}:focus-visible{outline:3px dashed #ffdb67;outline-offset:6px}input{width:100%;margin:18px 0;accent-color:#ff794c}label{display:block}#send{width:100%;margin:15px 0}#msg{display:block;min-height:38px;color:#ffdc80}.size{margin:35px auto 0;width:85%}article{border-block:1px solid #555;display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:40px 0}b{display:block;color:#ff906f;margin-bottom:10px}code{overflow-wrap:anywhere}@media(max-width:850px){main,article{display:block}aside{margin-top:25px}article div{margin-bottom:24px}h1 br{display:none}h1{font-size:47px}button{font-size:14px}aside{font-size:14px}}
+:focus-visible{outline:3px solid #ffd67f;outline-offset:4px}@media(max-width:760px){input[type=range]{min-height:36px}label{min-height:44px;align-content:center}button,select{min-height:44px}}
+</style>
+<header>BUILD GAME UI KITS <a href="https://github.com/gvastethecreator/spritesheet-expert-skill#install">Install the skill ↗</a></header>
+<main><section><small>09 / ORBITAL RADIO</small><h1>Catch<br> the<br> <em>signal.</em></h1>
+<p>Match the channel and frequency to wake the relay. Then squeeze the console and watch the corner bolts.</p></section>
+<section aria-label="Radio game">
+<aside><div class="row"><strong>RELAY / 09</strong><output id="goal">TARGET B · 72</output></div>
+<svg viewBox="0 0 480 178" aria-label="Signal scope with a dashed target and solid tuning needle" role="img">
+<defs><pattern id="grid" width="24" height="22" patternUnits="userSpaceOnUse"><path d="M24 0H0V22" fill="none" stroke="#655225"/></pattern></defs>
+<rect width="480" height="178" fill="url(#grid)"/>
+<g fill="none" stroke="#ffda71"><circle cx="240" cy="89" r="68" opacity=".3"/><circle cx="240" cy="89" r="45" opacity=".3"/><path id="target" stroke-dasharray="6 6" stroke-width="3" d="M0 0V178"/><path id="wave" stroke-width="3"/></g>
+<path id="needle" fill="#ff7547" d="M-9 0H9L2 14V178H-2V14Z"/></svg>
+<div class="row" id="bands"><button aria-pressed="true">A</button><button aria-pressed="false">B</button><button aria-pressed="false">C</button></div>
+<label for="freq" style="margin-top:24px">TUNE / <output id="dial">32</output></label>
+<input id="freq" type="range" min="0" max="100" value="32">
+<output id="msg" aria-live="polite"></output><button id="send" disabled>Transmit ↑</button></aside>
+<label class="size">FRAME WIDTH <output id="width"></output><input type="range" min="0" max="100" value="100" id="size"></label>
+</section></main>
+<article><div><b>01 / Input</b>Tab through the radio. A selected channel persists after focus moves. Transmission stays disabled until both values match.</div><div><b>02 / Slices</b>This vector demo splits an 80 × 80 frame at 32 px on each side. Only the middle stretches in both directions. Text stays inside the center cell.</div><div><b>03 / Ship a raster kit</b>Declare states, density variants, safe bounds and contrast tokens in <code>ui-kit.json</code>. Inspect the state board and 2× stretch board alongside real input tests. <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/HEAD/SKILLS/build-game-ui-kits">Read the kit spec ↗</a></div></article>
+<footer>Original console artwork · Cristian · MIT <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/blob/HEAD/LICENSE">License</a></footer>
+<script>
+const el=id=>document.getElementById(id),box=document.querySelector('aside'),buttons=[...el('bands').children]
+let band=0,count=0
+function update(){
+let [b,n]=[[1,72],[2,23],[0,51]][count%3],v=+el('freq').value,delta=n-v
+el('goal').value='TARGET '+buttons[b].textContent+' · '+n
+el('dial').value=v
+buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===band))
+el('send').disabled=b!==band||delta!==0
+el('msg').value='Sent '+count+' / '+(b!==band?'Switch channel':delta?'Tune '+(delta>0?'up ':'down ')+Math.abs(delta):'Signal locked')
+el('target').setAttribute('transform','translate('+(20+n*4.4)+' 0)')
+el('needle').setAttribute('transform','translate('+(20+v*4.4)+' 0)')
+let path=''
+for(let x=0;x<=480;x+=2)path+=(x?'L':'M')+x+' '+(89+Math.sin(x*.08*(band+1))*(b===band?66:22)*Math.exp(-(((x-20-v*4.4)/88)**2)))
+el('wave').setAttribute('d',path)
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>{band=i;update()})
+el('freq').oninput=update
+el('send').onclick=()=>{count++;update();buttons[band].focus()}
+el('size').oninput=function(){box.style.width='min(100%, calc(260px + (100% - 260px) * '+this.value/100+'))'}
+new ResizeObserver(()=>el('width').value=box.offsetWidth+' px').observe(box)
+update()
+</script></html>

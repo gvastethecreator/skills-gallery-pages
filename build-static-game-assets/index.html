@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build Static Game Assets — Pocket orchard</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;margin:0 auto;width:min(92%,1400px);font:17px/1.5 system-ui}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:22px 0;font:14px monospace}a{color:#e2ee90}h1{font:italic clamp(44px,10vw,160px)/1 Georgia;margin:2vw 0 3vw;letter-spacing:-.07em}h1 span{color:#e2ee90}main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}figure{margin:0;min-width:0}section{background:var(--paper);display:grid;place-items:center;height:clamp(272px,25vw,400px);border-radius:50% 50% 8px 8px;position:relative}section svg{width:min(256px,96%);height:auto;filter:drop-shadow(0 10px 5px #36161a40)}figure:nth-child(2) section{border-radius:8px 8px 50% 50%}figcaption{font:24px Georgia;margin:18px 0}figcaption small{display:block;font:13px monospace;margin:10px 0;color:#ccc}button,select{background:#222;color:#eee;padding:11px 14px;border:1px solid #666;border-radius:30px;font:14px monospace;cursor:pointer}button:hover,button[aria-pressed=true]{background:#e2ee90;color:#111}.bar,footer{border-top:1px solid #555}.bar{justify-content:flex-start}article{max-width:750px;margin:55px auto}h2{font:40px Georgia}body.flat svg{filter:brightness(0)}body.tiny section svg{width:32px}body[data-bg=Checker] section{background:repeating-conic-gradient(#aaa 0 25%,#ddd 0 50%) 0 0/24px 24px}body[data-bg=White] section{background:white}body[data-bg=Black] section{background:black}body[data-bg=Gray] section{background:#808080}body.flat[data-bg=Black] svg{filter:brightness(0) invert(1)}@media(max-width:760px){main{grid-template-columns:1fr;gap:30px}section{border-radius:40px!important}h1{font-size:12vw}.bar{gap:8px}figure{display:grid}figcaption{margin:12px 0}button{justify-self:start}}
+:focus-visible{outline:3px solid #ffd67f;outline-offset:4px}@media(max-width:760px){input[type=range]{min-height:36px}label{min-height:44px;align-content:center}button,select{min-height:44px}}
+</style>
+<header>Build Static Game Assets <a href="https://github.com/gvastethecreator/spritesheet-expert-skill#install">Install the skill ↗</a></header>
+<h1>Pocket <span>orchard</span></h1>
+<div class="bar"><label>Matte <select><option>Paper</option><option>Checker</option><option>Black</option><option>Gray</option><option>White</option></select></label><button aria-pressed="false" id="flat">Silhouette</button><button aria-pressed="false" id="tiny">32 px</button><span>03 / Ceramic pickups</span></div>
+<main>
+<figure style="--paper:#f3b8a3"><section>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="A glazed twin cherry charm">
+<defs><radialGradient id="red" cx=".35" cy=".28" r=".74"><stop stop-color="#ff9573"/><stop offset=".46" stop-color="#e63747"/><stop offset=".82" stop-color="#961739"/><stop offset="1" stop-color="#501426"/></radialGradient></defs>
+<g stroke="#482126" stroke-width="6" stroke-linejoin="round">
+<path fill="#879139" d="M75 159Q82 86 140 45L152 51Q173 88 177 139L166 140Q164 89 141 61Q95 97 88 163Z"/>
+<path fill="#535e28" d="M143 51Q164 5 225 35Q199 86 143 51Z"/><path fill="none" stroke="#bcc75e" d="M153 49L207 37"/>
+<path fill="url(#red)" d="M168 115C226 90 253 166 211 201C165 238 105 191 120 144Q132 109 168 115Z"/>
+<path fill="url(#red)" d="M82 135C132 112 164 186 119 218C64 257 6 200 28 157Q44 125 82 135Z"/>
+</g><path d="M45 173Q49 153 65 154M135 151Q140 132 152 133M72 219Q96 224 111 205" fill="none" stroke="#ffdfb1" stroke-linecap="round" stroke-width="8"/>
+<path fill="#ffcf76" d="M99 155l5 15 13 5-13 4-5 16-4-16-14-4 14-5zM196 129l4 12 10 4-10 4-4 12-4-12-10-4 10-4z"/></svg>
+</section><figcaption>Twin drops<small>01 / CHERRY · 256 × 256</small></figcaption><button data-file="cherry">↓ Cherry PNG</button></figure>
+<figure style="--paper:#e3dfaa"><section>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="A pear with gold scallops">
+<defs><radialGradient id="pear" cx=".32" cy=".3" r=".73"><stop stop-color="#fff9ad"/><stop offset=".52" stop-color="#d7dc52"/><stop offset=".83" stop-color="#96992c"/><stop offset="1" stop-color="#626627"/></radialGradient></defs>
+<g stroke="#402a18" stroke-width="6" stroke-linejoin="round">
+<path fill="#9d6239" d="M118 79Q140 45 123 24L139 17Q151 48 132 80Z"/>
+<path fill="#65662a" d="M132 54Q111 10 54 32Q81 76 132 54Z"/><path stroke="#c4c658" d="M120 52L78 37"/>
+<path fill="url(#pear)" d="M125 63C165 57 165 102 190 129C240 184 196 239 129 235C54 244 15 174 68 125C91 104 88 65 125 63Z"/></g>
+<path fill="none" stroke="#935125" stroke-width="9" d="M52 160q18 36 38 5 20 39 39 3 20 36 39-3 19 31 36-5"/>
+<path fill="none" stroke="#ffda73" stroke-width="5" d="M52 158q18 36 38 5 20 39 39 3 20 36 39-3 19 31 36-5"/>
+<g fill="#ffec95" stroke="#8c4821" stroke-width="3"><circle cx="89" cy="193" r="6"/><circle cx="129" cy="199" r="7"/><circle cx="168" cy="193" r="6"/></g>
+<path stroke="#fffad6" stroke-linecap="round" stroke-width="10" fill="none" d="M107 105Q111 84 123 83M74 148l9-11"/><path fill="#854521" d="M145 110l9 18-9 18-9-18z"/></svg>
+</section><figcaption>Festival pear<small>02 / PEAR · 256 × 256</small></figcaption><button data-file="pear">↓ Pear PNG</button></figure>
+<figure style="--paper:#dcbaca"><section>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="A cut fig with a ring of seeds">
+<defs><radialGradient id="fig" cx=".35" cy=".4" r=".7"><stop stop-color="#ce7898"/><stop offset=".65" stop-color="#873659"/><stop offset="1" stop-color="#401b32"/></radialGradient>
+<path id="seed" d="M0-17Q-12 2 0 4Q12 2 0-17Z" stroke="#8c352f" stroke-width="2" fill="#ffe398"/></defs>
+<g transform="rotate(22 128 128)">
+<path fill="url(#fig)" stroke="#361624" stroke-width="6" d="M115 24Q103 69 66 100C-5 161 52 239 128 235C206 240 255 160 189 100Q150 68 142 24Z"/>
+<path fill="#ffdf9c" stroke="#6b2936" stroke-width="4" d="M128 60Q114 93 81 116C26 160 72 220 128 216C187 219 225 163 176 116Q142 93 128 60Z"/>
+<path fill="#df5c51" d="M128 86C116 118 68 122 79 168C92 222 182 209 179 156C177 128 144 121 128 86Z"/>
+<g transform="translate(128 158)"><use href="#seed" y="-35"/><use href="#seed" transform="rotate(45) translate(0 -26)"/><use href="#seed" transform="rotate(90) translate(0 -26)"/><use href="#seed" transform="rotate(135) translate(0 -23)"/><use href="#seed" transform="rotate(180) translate(0 -22)"/><use href="#seed" transform="rotate(225) translate(0 -23)"/><use href="#seed" transform="rotate(270) translate(0 -26)"/><use href="#seed" transform="rotate(315) translate(0 -26)"/></g>
+<path d="M52 140Q55 123 73 112M120 36h15" stroke="#ffcfbd" stroke-width="7" stroke-linecap="round" fill="none"/></g></svg>
+</section><figcaption>Honey heart<small>03 / FIG · 256 × 256</small></figcaption><button data-file="fig">↓ Fig PNG</button></figure></main>
+<p role="status"></p>
+<article><h2>Would you pick it up at 32 px?</h2>
+<p>Hide the glaze and compare outlines. Switch mattes to spot stray edges. Downloads always contain the full-color pickup with transparent margins and full 256 × 256 bounds. Set the pivot to (0.5, 0.5) in your importer.</p>
+<p>Use these original icons as imported art. In <code>static-pack.json</code>, record each PNG’s hash, target size, rights and pivot. The skill checks alpha, edge clearance and variant lineage. Review its four-matte contact sheet, then try the pivot in your engine.</p>
+<a href="https://github.com/gvastethecreator/spritesheet-expert-skill/tree/HEAD/SKILLS/build-static-game-assets">Get the pack schema and validator ↗</a></article>
+<footer>Original vector artwork and PNG exports · Cristian · MIT <a href="https://github.com/gvastethecreator/spritesheet-expert-skill/blob/HEAD/LICENSE">Include the license when sharing ↗</a></footer>
+<script>
+document.querySelector('select').onchange=function(){document.body.dataset.bg=this.value}
+for(let b of document.querySelectorAll('[aria-pressed]'))b.onclick=()=>b.setAttribute('aria-pressed',document.body.classList.toggle(b.id))
+for(let b of document.querySelectorAll('[data-file]'))b.onclick=async()=>{
+let status=document.querySelector('[role=status]')
+try{
+let img=new Image()
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(b.parentElement.querySelector('svg')))
+await img.decode()
+let c=document.createElement('canvas');c.width=c.height=256
+c.getContext('2d').drawImage(img,0,0)
+let a=document.createElement('a');a.download=b.dataset.file+'.png';a.href=c.toDataURL();a.click()
+status.textContent='Prepared '+a.download+' · 256 × 256 · transparent PNG'
+}catch{status.textContent='PNG export failed in this browser.'}
+}
+</script></html>
