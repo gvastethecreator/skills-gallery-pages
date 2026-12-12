@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Try Simplify CI on a fictional package pipeline. Cut repeated jobs while protecting a required check and a release artifact.">
+  <title>Simplify CI — Run it once</title>
+  <link rel="icon" href="meter.svg">
+  <link rel="preload" as="font" href="anton.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="mixer.css">
+  <script defer src="mixer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#mixer">Skip to the job switches</a>
+  <header>
+    <a class="brand" href="#main"><img alt="" width="43" height="35" src="meter.svg">simplify-ci</a>
+    <a href="https://github.com/gvastethecreator/simplify-skills/tree/main/SKILLS/simplify-ci">Source ↗</a>
+    <a href="#install">Install ↓</a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="pitch">
+        <p class="label"><span class="stripe"></span>GitHub Actions · Agent skill</p>
+        <h1 id="title">RUN IT<br> <em>ONCE.</em></h1>
+        <p>Simplify CI traces each job to the failure it catches. Cut duplicate work while keeping the checks and files your team relies on.</p>
+      </div>
+      <div class="console" id="mixer">
+        <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+        <div class="head"><h2>Job mixer</h2><i class="vents"></i><span>Sample pipeline</span></div>
+        <div class="screen">
+          <p>Runs per pipeline</p>
+          <div class="display">
+            <div><span>Lint</span><b id="lint">×2</b></div>
+            <div><span>Tests</span><b id="tests">×2</b></div>
+            <div><span>Tarball</span><b id="pack">×1</b></div>
+          </div>
+        </div>
+        <p class="hint">Switch off a job to see what drops out.</p>
+        <div class="channels" role="group" aria-label="Enabled jobs">
+          <button aria-pressed="true" data-job="verify">
+            <strong>Verify</strong><small>Lint + tests</small>
+            <span class="slot" aria-hidden="true"><i></i></span>
+            <span class="lamp" aria-hidden="true">On</span>
+          </button>
+          <button aria-pressed="true" data-job="lint">
+            <strong>Lint</strong><small>Lint only</small>
+            <span class="slot" aria-hidden="true"><i></i></span>
+            <span class="lamp" aria-hidden="true">On</span>
+          </button>
+          <button aria-pressed="true" data-job="test">
+            <strong>Test</strong><small>Tests only</small>
+            <span class="slot" aria-hidden="true"><i></i></span>
+            <span class="lamp" aria-hidden="true">On</span>
+          </button>
+          <button aria-pressed="true" data-job="package">
+            <strong>Pack</strong><small>Tarball</small>
+            <span class="slot" aria-hidden="true"><i></i></span>
+            <span class="lamp" aria-hidden="true">On</span>
+          </button>
+        </div>
+        <div class="footer-controls">
+          <button id="trim">Cut repeats</button>
+          <button id="reset">Reset</button>
+          <span class="stripe"></span>
+        </div>
+      </div>
+      <div role="status" aria-atomic="true" id="result">
+        <h2 id="signal">Duplicate runs</h2>
+        <p id="why">Verify already runs lint and tests. Switch off Lint and Test to keep one run of each.</p>
+      </div>
+    </section>
+    <section class="wiring" aria-labelledby="contract">
+      <h2 id="contract">THE CONTRACT</h2>
+      <div>
+        <h3>Merge check <span id="merge">Present</span></h3>
+        <p>Branch rules in this example require the exact name <code>Verify</code>. Its <code>npm run verify</code> runs <code>npm run lint</code> and <code>npm test</code>. The separate jobs use the same files, runtime and inputs.</p>
+      </div>
+      <div>
+        <h3>Release file <span id="release">Present</span></h3>
+        <p>The release reads the tarball produced by <code>npm pack</code>. Only Pack makes it. No other job or external workflow consumes the separate Lint or Test jobs.</p>
+      </div>
+    </section>
+    <p class="disclaimer">This model counts commands in a fictional workflow. It runs nothing on GitHub and makes no estimate of runner minutes saved.</p>
+    <section id="install">
+      <div>
+        <h2>TRY IT ON YOUR CI</h2>
+        <p>Install the Simplify Skills package. Start with a read-only audit, then choose which changes to make.</p>
+      </div>
+      <div class="commands">
+        <div><code>npx skills add gvastethecreator/simplify-skills</code><button data-copy>Copy</button></div>
+        <div><p>Use $simplify-ci in audit-only mode. Trace required check names and artifact consumers. Show which jobs repeat a retained command and which still need evidence.</p><button data-copy>Copy prompt</button></div>
+        <p role="status" id="copy-status"></p>
+      </div>
+    </section>
+  </main>
+  <footer>MIT · Simplify CI <a href="https://github.com/gvastethecreator/simplify-skills">Full package ↗</a></footer>
+</body>
+</html>

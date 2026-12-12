@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Explore Simplify Repo through a cutaway note editor. Remove a layer, trace the change and see what happens to a save.">
+  <title>Simplify Repo — Which floor can go?</title>
+  <link rel="icon" href="floor.svg">
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="house.css">
+  <script defer src="house.js"></script>
+</head>
+<body>
+  <a href="#layers" class="skip">Skip to the removal controls</a>
+  <header>
+    <a class="brand" href="#house"><img src="floor.svg" width="34" height="34" alt="">simplify-repo</a>
+    <nav aria-label="Main">
+      <a href="#trace">The save path</a>
+      <a href="https://github.com/gvastethecreator/simplify-skills/tree/main/SKILLS/simplify-repo">Source ↗</a>
+      <a href="#install">Install ↓</a>
+    </nav>
+  </header>
+  <main>
+    <section id="house" aria-label="Interactive note editor cutaway">
+      <div class="title">
+        <p class="small"><span></span>Agent skill for repository architecture</p>
+        <h1>Which floor<br> can go<span>?</span></h1>
+        <p>Simplify Repo traces a feature through the code. Remove a layer from this sample editor’s Save command and see what breaks.</p>
+      </div>
+      <figure>
+        <svg id="drawing" viewBox="0 0 720 686" role="img" aria-label="Cutaway building with title validation upstairs, a dispatcher in the middle and a storage room below" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="blinds" width="6" height="7" patternUnits="userSpaceOnUse">
+              <path stroke="#1e1c19" stroke-width=".9" d="M0 2H6"/>
+            </pattern>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+              <path d="M-1 1 1-1M0 7 7 0M6 8 8 6" stroke="#342f28" stroke-width="1.6"/>
+            </pattern>
+            <pattern id="windows" width="17" height="23" patternUnits="userSpaceOnUse">
+              <path d="M4 4h7v12H4z" fill="#38352e"/>
+            </pattern>
+            <linearGradient id="sun" x2="0" y2="1">
+              <stop stop-color="#ff6048"/><stop offset="1" stop-color="#b63725"/>
+            </linearGradient>
+            <linearGradient id="glass" x2="1" y2=".26">
+              <stop stop-color="#827961"/><stop offset="1" stop-color="#e8d9ad"/>
+            </linearGradient>
+            <g id="shell">
+              <path fill="#dcd2ba" d="M104 0H599V144H104Z"/>
+              <path fill="#988f7c" d="M560 0H599V144H560Z"/>
+              <path fill="url(#hatch)" d="M563 0H599V144H563Z"/>
+              <path fill="#292822" d="M121 1H548V129H121Z"/>
+              <path fill="#494438" d="M191 6H482V128H191Z"/>
+              <path fill="url(#glass)" d="M200 8H472V111H200Z"/>
+              <path fill="url(#blinds)" d="M200 8H472V111H200Z"/>
+              <path stroke="#24211e" stroke-width="5" d="M271 8V111M338 8V111M405 8V111"/>
+              <path fill="#24221f" d="M196 15H477V26H196Z"/>
+              <path fill="#171715" d="M122 3H550V10H122ZM121 119H548V130H121Z"/>
+              <path stroke="#776e5d" stroke-width="2" d="M122 127H546M484 4V128M536 4V128"/>
+              <path stroke="#d8ccaf" stroke-width="1.5" d="M493 5V128M524 5V128M493 19H524M493 38H524M493 57H524M493 76H524M493 95H524M493 114H524"/>
+              <path stroke="#111" stroke-width="2.5" d="M103 0H601M103 144H601M183 5V128"/>
+              <path fill="#ede6d6" d="M97 131H565V136H97Z"/>
+              <path stroke="#776e5d" stroke-width="1" d="M165 131V144M275 131V144M385 131V144M495 131V144"/>
+              <path d="M509 0V144" stroke="#221f1c" stroke-width="10"/>
+              <path d="M509 0V144" stroke="#ff6747" stroke-width="5"/>
+              <circle cx="509" cy="75" r="9" fill="#211e1b" stroke="#ff6747" stroke-width="3"/>
+              <path d="M137 27H167V60H137Z" fill="#f0e4cb"/>
+            </g>
+            <g id="plant" fill="#1b1c17">
+              <path d="M0 0H27L23 23H4ZM12 4Q16-29-4-39Q-13-23 12-12Q-16-25-21-14Q-11-2 12-6M14 0Q8-37 25-53Q38-32 15-22Q39-38 42-23Q23-6 17-12Q34-19 36-8Q27-1 14-3"/>
+              <path d="M4 4H23M5 8H21" stroke="#c8ad85" stroke-width="1.5"/>
+            </g>
+            <g id="lamp">
+              <path d="M0 0V29" stroke="#191918" stroke-width="2"/>
+              <path fill="#1a1916" d="M-6 20H6L17 32H-17Z"/>
+              <path d="M-9 33H9" stroke="#fff5ca" stroke-width="4"/>
+            </g>
+            <g id="drawer">
+              <path fill="#28241e" stroke="#1a1815" stroke-width="3" d="M0 0H46V79H0Z"/>
+              <path fill="#827963" d="M3 3H43V25H3ZM3 28H43V50H3ZM3 53H43V75H3Z"/>
+              <path stroke="#28241e" stroke-width="4" d="M17 10H29M17 35H29M17 60H29"/>
+            </g>
+            <g id="post">
+              <path d="M0 0V-153Q0-169 16-169H42" fill="none" stroke="#181715" stroke-width="5"/>
+              <path fill="#181715" d="M23-172H65L72-165H23Z"/>
+              <path stroke="#f5da9d" stroke-width="2" d="M36-164H67"/>
+            </g>
+          </defs>
+          <circle cx="351" cy="314" r="289" fill="url(#sun)"/>
+          <g stroke="#111" fill="none" stroke-width="2">
+            <path d="M561 131q13-2 18 8 3-11 19-15M599 164q11-4 16 6 5-13 18-14M536 105q7-4 14 4 5-8 13-9"/>
+          </g>
+          <g fill="#242320">
+            <path d="M0 579V365H30V339H36V365H66V305H95V328H135V590ZM576 589V347H620V377H637V322H659V292H663V322H690V418H720V589Z"/>
+            <path fill="url(#windows)" d="M0 563V379H66V320H98V564ZM590 558V385H646V332H687V558Z"/>
+            <path d="M0 487H87V380H97V575H0ZM604 440H700V575H604Z" fill="#151513"/>
+          </g>
+          <g id="roof">
+            <path d="M113 144V112H551V144M120 117H546M122 116V141M181 116V141M239 116V141M297 116V141M355 116V141M413 116V141M471 116V141M529 116V141" fill="none" stroke="#191715" stroke-width="3"/>
+            <g stroke="#20201c" stroke-width="3">
+              <path d="M169 137V56M149 67H199M137 80H191M161 90H187M175 136Q190 101 217 119" fill="none"/>
+              <path d="M398 132 413 64H484L499 132M409 91 490 131M490 91 408 131" fill="none" stroke-width="5"/>
+              <path d="M405 49H492V99H405Z" fill="#a3977a"/>
+              <path d="M405 49H492V99H405Z" fill="url(#hatch)"/>
+              <path d="M396 49 447 26 500 49Z" fill="#211e1b"/>
+              <path d="M405 64H492M405 88H492"/>
+              <path d="M380 131V42M395 131V42M380 52H395M380 66H395M380 80H395M380 94H395M380 108H395M380 122H395" fill="none" stroke-width="2"/>
+              <path d="M229 132V96H321V132Z" fill="#ccc0a6"/>
+              <path d="M240 104H309V124H240Z" fill="url(#blinds)"/>
+            </g>
+            <path d="M81 128H607V146H81Z" fill="#eee5d2" stroke="#1f1d18" stroke-width="3"/>
+            <path d="M566 131H604V144H566Z" fill="url(#hatch)"/>
+            <path d="M509 146V128" stroke="#ff5435" stroke-width="5"/>
+          </g>
+          <g id="validation">
+            <use href="#shell"/>
+            <text x="152" y="51">A</text>
+            <use href="#lamp" x="350" y="5"/>
+            <use href="#plant" x="434" y="96"/>
+            <path d="M223 82H408V92H223ZM236 91H244V122H236ZM392 91H400V122H392Z" fill="#151412"/>
+            <path fill="#26241f" d="M324 41H388V76H324ZM350 76H360V83H350Z"/>
+            <path fill="#efe5c9" d="M328 44H384V71H328Z"/>
+            <path d="M334 50H368M334 56H374M334 62H355" stroke="#4c4537" stroke-width="3"/>
+            <path fill="#121311" d="M251 118 255 91 241 81Q239 68 246 66L254 87H274V96H262L259 118ZM249 121H275V117H249Z"/>
+            <circle cx="284" cy="47" r="11" fill="#171715"/>
+            <path d="M273 52Q262 51 261 73L260 87H292L298 119H315L306 110 303 81 282 77 285 66 302 79 321 76 319 71 300 71 285 56Z" fill="#171715"/>
+            <path d="M388 59H473V75H500" stroke="#2a231d" stroke-width="7" fill="none"/>
+            <path d="M388 59H473V75H500" class="cable"/>
+          </g>
+          <g id="relay">
+            <use href="#shell"/>
+            <text x="152" y="51">B</text>
+            <use href="#lamp" x="257" y="6"/>
+            <use href="#lamp" x="414" y="6"/>
+            <path stroke="#26241e" stroke-width="19" fill="none" d="M212 121V70Q212 57 225 57H412Q436 57 436 84V121"/>
+            <path stroke="#b6a681" stroke-width="10" fill="none" d="M212 121V70Q212 57 225 57H412Q436 57 436 84V121"/>
+            <path stroke="#443e32" stroke-width="4" d="M232 50V64M247 50V64M413 50V64M436 92H473"/>
+            <path d="M284 119V37H382V119Z" fill="#413b31" stroke="#1a1916" stroke-width="4"/>
+            <path d="M292 47H374V91H292Z" fill="#191917"/>
+            <path d="M308 69H356m-13-12 14 12-14 12" stroke="#ff6645" stroke-width="6" fill="none"/>
+            <path stroke="#daccab" stroke-width="3" d="M301 104H324M338 104H359"/>
+            <path d="M382 75H500" stroke="#2a231d" stroke-width="8"/>
+            <path d="M382 75H500" class="cable"/>
+          </g>
+          <g id="atomic">
+            <use href="#shell"/>
+            <text x="152" y="51">C</text>
+            <use href="#drawer" x="206" y="40"/>
+            <use href="#drawer" x="254" y="40"/>
+            <use href="#drawer" x="422" y="40"/>
+            <path d="M348 44H485V75H500" stroke="#2a231d" stroke-width="8" fill="none"/>
+            <path d="M348 44H485V75H500" class="cable"/>
+            <path fill="#39352c" stroke="#151514" stroke-width="5" d="M308 26H414V117H308Z"/>
+            <circle cx="361" cy="72" r="38" fill="#b7aa8d" stroke="#1c1a17" stroke-width="5"/>
+            <circle cx="361" cy="72" r="27" fill="none" stroke="#353026" stroke-dasharray="2 6" stroke-width="6"/>
+            <path stroke="#221e19" stroke-width="5" d="M361 46V98M335 72H387M343 54 379 90M343 90 379 54"/>
+            <circle cx="361" cy="72" r="10" fill="#ff5938" stroke="#211e19" stroke-width="3"/>
+          </g>
+          <path d="M63 578H631V597H63Z" fill="#e5d7bb" stroke="#181713" stroke-width="3"/>
+          <path d="M63 594H631V600H63ZM93 600H137V618H93ZM548 600H592V618H548Z" fill="#837962"/>
+          <path d="M175 598H512V618H175Z" fill="#e7dac2"/>
+          <path d="M174 603H514M174 609H514M174 615H514" stroke="#161514" stroke-width="3"/>
+          <use href="#post" x="54" y="618"/>
+          <g transform="translate(596 592)" stroke="#b1a791" fill="none" stroke-width="2.3">
+            <circle r="20"/><circle cx="62" r="20"/>
+            <path d="M0 0 19-27 31 0ZM31 0 52-28H19L15-36M9-36H22M62 0 48-42H59Q68-42 63-36"/>
+          </g>
+          <path d="M8 618H708M16 623H690" stroke="#c7bfae" stroke-width="1.5"/>
+          <path d="M26 644H679" stroke="#887e69" stroke-width="4" stroke-dasharray="76 45"/>
+          <path d="M55 669H670" stroke="#756e5e"/>
+        </svg>
+        <figcaption><span>Pick a floor to remove</span><span id="floors">All layers present</span></figcaption>
+      </figure>
+      <div class="demo">
+        <div id="layers" role="group" aria-label="Remove one layer at a time">
+          <button data-layer="validation" aria-pressed="false"><span class="letter">A</span><span>Title validation</span><span class="action">Remove −</span></button>
+          <button data-layer="relay" aria-pressed="false"><span class="letter">B</span><span>Save dispatcher</span><span class="action">Remove −</span></button>
+          <button data-layer="atomic" aria-pressed="false"><span class="letter">C</span><span>Atomic write</span><span class="action">Remove −</span></button>
+        </div>
+        <div id="result" role="status" aria-atomic="true">
+          <h2 id="verdict">Original behavior</h2>
+          <p id="explain">Each choice removes one layer from the original. Select it again to put it back.</p>
+        </div>
+      </div>
+    </section>
+    <section class="trial" aria-labelledby="try">
+      <div>
+        <p class="small">Behavior check</p>
+        <h2 id="try">What survives a save?</h2>
+        <p>Each attempt starts with the saved title <strong>Old town</strong>. These are independent simulations in your browser.</p>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Attempt</th><th scope="col">Original</th><th scope="col" id="selection">Current</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Save “New town”</th><td>New town</td><td id="normal"></td></tr>
+          <tr><th scope="row">Submit a blank title</th><td>Rejected</td><td id="invalid"></td></tr>
+          <tr><th scope="row">Power cuts mid-write</th><td>Old town</td><td id="interrupted"></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="trace">
+      <div><p class="small">Inside the editor</p><h2>Follow the call.</h2></div>
+      <div class="evidence">
+        <article><span class="letter">A</span><div><h3>Validate at the entrance</h3><code>validateTitle(input)</code><p>The editor takes untrusted text. Its only check for blank titles runs here. Removing it lets an empty title overwrite the saved one.</p></div></article>
+        <article><span class="letter">B</span><div><h3>Look for a second job</h3><code>dispatchSave(title) → saveNote(title)</code><p>The dispatcher has one caller and one destination. It forwards the input and result unchanged. In this example it owns no state, retries or public API. A direct call preserves the behavior.</p></div></article>
+        <article><span class="letter">C</span><div><h3>Keep the last good copy</h3><code>saveNote(title)</code><p>The store writes a temporary copy and replaces the old one only when the new title is complete. In the simulation, an interrupted direct write leaves a partial title.</p></div></article>
+      </div>
+    </section>
+    <section id="install">
+      <div>
+        <p class="small">Simplify Repo</p>
+        <h2>Find your middle floor.</h2>
+      </div>
+      <div>
+        <p>Install the Simplify Skills package. Ask for an audit first, or give the agent a specific flow to simplify and verify.</p>
+        <div class="command"><code>npx skills add gvastethecreator/simplify-skills</code><button id="copy">Copy</button></div>
+        <p role="status" id="copied"></p>
+        <blockquote>Use $simplify-repo to audit the save flow without editing. Trace every caller, name the owner of each write, and show me which layers I can remove. Explain what you checked and kept.</blockquote>
+      </div>
+    </section>
+  </main>
+  <footer><span>Simplify Repo · MIT</span><a href="https://github.com/gvastethecreator/simplify-skills">Simplify Skills on GitHub ↗</a></footer>
+</body>
+</html>
