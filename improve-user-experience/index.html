@@ -1,0 +1,42 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Improve User Experience — The packing pause</title>
+<style>
+*{box-sizing:border-box}body{max-width:1150px;margin:auto;background:#111;color:#eee;padding:4vw;font:18px/1.5 system-ui}header,footer,.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}header{font-weight:bold;color:#ffbb73}h1{font:800 clamp(54px,9vw,114px)/.96 system-ui;letter-spacing:-.08em;margin:.45em 0 .25em}p{max-width:660px}main{display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:center;margin:44px 0}
+figure{margin:0;position:relative;padding:28px 20px 36px;background:#b75c33;border-radius:68px 68px 48px 48px;border:6px solid #fca868;box-shadow:inset 0 -16px #823c26}figure:before{content:"";position:absolute;top:-26px;left:35%;width:30%;height:26px;border:8px solid #ffa05c;border-bottom:none;border-radius:16px 16px 0 0}ul{display:grid;grid-template-columns:1fr 1fr;list-style:none;background:#512d20;border:3px dashed #ffba86;border-radius:44px;padding:14px;gap:10px;margin:0}li{background:#40231b;border-radius:30px;display:grid;place-items:center;aspect-ratio:1;color:#e5976e;font:italic 30px Georgia}li.filled{background:#ffe0ae;color:#342119}svg{width:82%;height:auto}figcaption{text-align:center;margin-top:12px;font-weight:bold}
+button,a,label{cursor:pointer;font:600 16px system-ui;padding:14px;border-radius:16px;color:#eee;background:#292725;border:none;text-decoration:none}button:hover,a:hover{background:#514238}label{display:block;background:transparent;padding:12px 0;border-bottom:1px solid #555;border-radius:0}input{accent-color:#ffb36e;width:22px;height:22px;vertical-align:middle;margin-right:16px}output{display:block;color:#ffbb73;margin:16px 0}footer{border-top:1px solid #555;padding:20px 0}a,#pause{background:#ffba77;color:#111}a:hover,#pause:hover{background:#ffd9ae}:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:710px){main{grid-template-columns:1fr;gap:28px}figure{width:min(100%,340px);margin:auto}}
+button:disabled{color:#bbb;background:#202020;cursor:default}#resume button{margin:5px 0}label:has(:checked){color:#ffbb73}figure{color:#17100b;background:#e98b51}li{color:#ffbd8c}figcaption{font-weight:800} @media(max-width:710px){figure{width:min(90%,300px)}h1{font-size:14vw}main{margin-top:54px}}
+</style>
+<header>Improve User Experience <span>Fieldwork / 04 essentials</span></header>
+<h1>Where was I?</h1>
+<p>Pack for a night walk. Check a few items, then take a call. Compare starting over with returning to a list that remembers your place.</p>
+<main><figure><ul aria-hidden="true"></ul><figcaption></figcaption></figure>
+<section><div class="bar"><button id="pause">Take a call</button><button id="undo">Undo change</button></div>
+<div id="list"></div><output aria-live="polite"></output>
+<div id="resume" hidden><button id="keep">Resume with progress</button> <button id="lose">Try starting over</button></div>
+</section></main>
+<footer><span>Practice list · Cleared on refresh</span><a download="night-walk.txt">Save packing list ↓</a></footer>
+<script>
+const items=['Headlamp','Water flask','Folded map','Wool cap'],paths=['M9 40H91V61H9Z M34 30H66V70H34Z M41 38H59V62H41Z','M40 9H60V24L72 36V90H28V36L40 24ZM28 47H72V72H28Z','M10 24L36 12 64 24 90 12V76L64 88 36 76 10 88ZM36 12V76M64 24V88','M16 68Q16 26 50 26T84 68ZM12 68H88V85H12ZM41 17A9 9 0 1 0 59 17A9 9 0 1 0 41 17']
+const find=s=>document.querySelector(s),list=find('#list'),bag=find('ul'),undo=find('#undo'),pause=find('#pause'),resume=find('#resume'),historyStack=[]
+items.forEach((name,i)=>{
+ const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';label.append(box,name);list.append(label);bag.append(document.createElement('li'))
+ box.onchange=()=>{historyStack.push(i);draw(name+(box.checked?' packed.':' removed.'))}
+})
+const boxes=Array.from(document.querySelectorAll('input'))
+function draw(msg){
+ const n=boxes.filter(x=>x.checked).length
+ boxes.forEach((x,i)=>{const slot=bag.children[i];slot.className=x.checked?'filled':'';slot.innerHTML=x.checked?'<svg viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="'+paths[i]+'"/></svg>':'0'+(i+1)})
+ find('figcaption').textContent=n+' of 4 packed'
+ find('output').textContent=msg+' '+(n===4?'All four accounted for.':'Next up: '+items[boxes.findIndex(x=>!x.checked)]+'.')
+ undo.disabled=!historyStack.length
+ find('a').href='data:text/plain;charset=utf-8,'+encodeURIComponent('Night walk\n'+items.map((x,i)=>(boxes[i].checked?'Packed: ':'Still needed: ')+x).join('\n'))
+}
+undo.onclick=()=>{const i=historyStack.pop();boxes[i].checked=!boxes[i].checked;draw('Undid change to '+items[i]+'.');boxes[i].focus()}
+pause.onclick=()=>{list.hidden=true;pause.disabled=undo.disabled=true;resume.hidden=false;find('output').textContent='Call ended. How should the list reopen?';find('#keep').focus()}
+function reopen(keep){
+ const n=boxes.filter(x=>x.checked).length
+ if(!keep){boxes.forEach(x=>x.checked=false);historyStack.length=0}
+ list.hidden=pause.disabled=false;resume.hidden=true;draw(keep?n+' checks retained.':n+' checks to repeat.');(boxes.find(x=>!x.checked)||pause).focus()
+}
+find('#keep').onclick=()=>reopen(true);find('#lose').onclick=()=>reopen(false);draw('Ready.')
+</script></html>

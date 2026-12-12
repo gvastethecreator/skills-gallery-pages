@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CSS Sanitization — Eclipse editions</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1340px;padding:4vw;color:#eee;background:#111;font:17px/1.5 Arial}header,footer{border-block:1px solid #555;display:flex;justify-content:space-between;flex-wrap:wrap;padding:15px 0;font:15px monospace}main{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:5%;margin:4vw 0}figure{margin:0;background:#231f1c;padding:5%;text-align:center}svg{width:100%;display:block}figcaption{margin-top:14px;font:15px monospace}h1{font:900 clamp(46px,6vw,96px)/.91 Arial;letter-spacing:-.075em;margin:0}em{color:#ff533b}label{display:block;cursor:pointer;border-top:1px solid #666;padding:14px 0}input{vertical-align:middle;width:22px;height:22px;accent-color:#ff533b;margin-right:12px}output{display:block;color:#ff9980;margin:16px 0}a{display:inline-block;padding:12px 20px;background:#eee;color:#111;text-decoration:none;font-weight:bold}:focus-visible{outline:3px dashed #ffa783;outline-offset:4px}
+.sun{fill:#fb482b}.night .sun{fill:#ffd8a0}.night .paper{fill:#372d37}.night .ridge{fill:#191718}.seal,svg.collision circle.sun,svg.collision circle.seal{fill:#eee}.merged .ridge,.merged.night .ridge{fill:var(--ink)}.merged{--ink:#191718}.night .seal{stroke:#eee;stroke-width:2}
+@media(max-width:750px){main{display:flex;flex-direction:column;gap:26px;margin:28px 0}figure{width:100%}}
+figure{border:1px solid #654639}h1 em{color:#ff6249}input{flex-shrink:0}label{display:flex;gap:6px;align-items:center}figcaption{letter-spacing:2px}a{min-height:48px} @media(max-width:750px){figure{padding:3%}h1 br{display:none}h1 em:before{content:' '}}
+</style>
+<header>CSS Sanitization <span>SCREEN PRINT / 02 INKS</span></header>
+<main><figure><svg viewBox="0 0 500 470" role="img" aria-label="Layered sun behind three ridges with a circular printer’s mark">
+<defs><pattern id="lines" width="6" height="9" patternUnits="userSpaceOnUse"><path stroke="#181718" stroke-width="3" d="M0 4H6"/></pattern></defs>
+<path class="paper" fill="#f1ddb8" d="M0 0H500V470H0Z"/>
+<circle class="sun" cx="252" cy="200" r="168"/>
+<path fill="url(#lines)" d="M0 113L230 280 392 151 500 220V470H0Z"/>
+<path fill="#b6301c" d="M0 265L99 200 290 347 500 180V470H0Z"/>
+<path class="ridge" fill="#191718" d="M0 308L160 377 320 260 500 366V470H0Z"/>
+<g transform="translate(433 62)"><circle class="seal" r="39"/><path stroke="#ff533b" stroke-width="7" fill="none" d="M-22 14L0 -17 22 14ZM-14 24H14"/></g>
+<text x="23" y="448" font-family="Georgia" font-size="60" fill="#eee" letter-spacing="-3">UMBRA</text></svg>
+<figcaption>EDITION 01 · DAY</figcaption></figure>
+<section><h1>Keep the<br><em>red sun.</em></h1><p>A rule for pale badges caught every circle in this print. Narrow its reach, then check the second edition before retiring duplicate styles.</p>
+<label><input type=checkbox>Scope pale ink to the seal</label>
+<label><input type=checkbox>Preview the night edition</label>
+<label><input type=checkbox>Consolidate matching ridge colors</label>
+<output aria-live=polite></output><a download="print-review.txt">Save style review ↓</a></section></main>
+<footer>Style maintenance only <span>Fixed examples · No security filtering</span></footer>
+<script>
+const [scope,night,merge]=document.querySelectorAll('input'),art=document.querySelector('svg'),save=document.querySelector('a')
+function paint(){
+ art.classList.toggle('night',night.checked)
+ art.classList.toggle('collision',!scope.checked)
+ art.classList.toggle('merged',merge.checked);document.querySelector('em').textContent=night.checked?'night glow.':'red sun.'
+ const edition=night.checked?'02 · NIGHT':'01 · DAY'
+ document.querySelector('figcaption').textContent='EDITION '+edition
+ const note=(scope.checked?'Seal isolated. Sun returns to '+(night.checked?'apricot.':'red.'):'Collision active. Both circles take pale ink.')+(merge.checked?' One shared ridge color.':' Two identical ridge colors.')
+ document.querySelector('output').textContent=note
+ save.href='data:text/plain;charset=utf-8,'+encodeURIComponent('Umbra / '+edition+'\n'+note+'\nCompare both editions and inspect contrast before accepting the change.')
+}
+document.querySelectorAll('input').forEach(x=>x.onchange=paint);paint()
+</script></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Improve Win UI — Sound archive</title>
+<style>
+*{box-sizing:border-box}body{background:#111;color:#eee;font:17px/1.5 "Segoe UI",system-ui;margin:auto;padding:4vw;max-width:1420px}header,footer,.title,.tools,.status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:clamp(40px,6vw,88px);font-weight:500;line-height:1;letter-spacing:-.06em;margin:0}p{max-width:480px}main{background:radial-gradient(ellipse at 20% 120%,#a37894,transparent 55%),repeating-linear-gradient(140deg,#312a32 0 54px,#392f39 54px 108px);padding:5%;margin:26px 0;border-radius:16px}
+article{max-width:880px;margin:auto;background:#202020;border:1px solid #716571;border-radius:10px;box-shadow:0 20px 52px #111b;overflow:hidden;font-size:15px}main:has(.wide){padding:0}article.wide{max-width:none;border-radius:0}button,select,a{color:inherit;background:#373437;border:1px solid #575357;border-radius:5px;padding:10px 14px;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover{background:#514651}.title{background:linear-gradient(120deg,#423541,#292729);padding-left:14px}.title button{border:none;background:none;min-width:44px;border-radius:0}.title button:hover{background:#ffffff20}.tools,.status{padding:12px 16px}.status{background:#292729;color:#ddd;font-size:14px}
+.workspace{display:grid;grid-template-columns:1.3fr 1fr;border-block:1px solid #484348}nav{padding:8px;background:#181818}nav button{display:grid;grid-template-columns:1fr auto;text-align:left;width:100%;gap:6px;padding:16px 12px;background:none;border:0;border-left:4px solid transparent}nav button[aria-pressed=true]{background:#41343e;border-left-color:#edb4e0}.tight nav button{padding-block:6px}aside{padding:22px;align-self:center;min-width:0}h2{font-size:22px;margin:6px 0}svg{width:100%;background:#171517;margin:12px 0;border-radius:5px}small,output{color:#efb8e0}kbd{border:1px solid #777;padding:3px 6px;border-radius:4px}footer{font-size:15px}:focus-visible{outline:2px solid white;outline-offset:-3px}footer a:focus-visible{outline-offset:4px}
+@media(max-width:740px){main{padding:10px}.workspace{grid-template-columns:1fr}.title{padding-left:9px}.tools{padding:10px}aside{padding:14px}svg{max-height:100px}nav button{padding:12px 8px}.tight nav button{min-height:44px}}
+@media(pointer:coarse){button,.tight nav button{min-height:44px}}
+.title button:hover{background:#574455}main:has(.wide){border-radius:0}nav button[aria-pressed=true]{font-weight:600}nav button:hover{background:#4f434d}select{font-size:16px}header h1{letter-spacing:-.055em}.title button:disabled{opacity:.5}aside small{letter-spacing:1.6px} @media(max-width:420px){.title{gap:0}footer{font-size:14px}header p{margin:0}}
+</style>
+<header><h1>Improve Win UI</h1><p>Can you find a recording, change row spacing and restore the window without losing your selection?</p></header>
+<main><article><div class="title"><strong>▥ &nbsp; Field takes</strong><div><button id="min" aria-label="Minimize preview" title="Minimize">−</button><button id="max" aria-label="Maximize preview" title="Maximize">□</button></div></div>
+<div id="body"><div class="tools"><b>Archive &nbsp; / &nbsp; Dawn</b><label>Density <select><option>Comfortable</option><option>Compact</option></select></label></div>
+<div class="workspace"><nav aria-label="Recordings"></nav><aside><small>WAVEFORM PREVIEW</small><h2></h2><svg viewBox="0 0 300 122" aria-hidden="true"></svg><div id="info"></div></aside></div>
+<div class="status"><span>6 recordings · Read only</span><output aria-live="polite"></output></div></div></article></main>
+<footer><span><kbd>Tab</kbd> to the list &nbsp; <kbd>↑</kbd> <kbd>↓</kbd> select &nbsp; <kbd>Home</kbd> <kbd>End</kbd> jump</span><a download="desktop-review.txt">Save review checklist ↓</a></footer>
+<p>Browser study with fictional recordings. Improve Win UI evaluates existing native Windows apps. Verify scaling, keyboard behavior and focus in the running app before making a native quality claim.</p>
+<script>
+const q=s=>document.querySelector(s),names=['Reed beds','Footbridge','Morning freight','Bell tower','Roof runoff','First tram'],times=['03:27','00:48','02:11','01:05','04:32','00:56'],rows=q('nav'),app=q('article'),density=q('select'),mini=q('#min'),maxi=q('#max')
+let selected=0
+names.forEach((name,i)=>{
+ const b=document.createElement('button');b.innerHTML=name+'<span>'+times[i]+'</span>';rows.append(b);b.onclick=()=>choose(i,true)
+ b.onkeydown=e=>{
+ const to={ArrowUp:Math.max(0,i-1),ArrowDown:Math.min(5,i+1),Home:0,End:5}[e.key]
+ if(Number.isInteger(to)){e.preventDefault();choose(to,true)}
+ }
+})
+function choose(i,focus=false){
+ selected=i
+ Array.from(rows.children).forEach((b,j)=>{b.tabIndex=i===j?0:-1;b.setAttribute('aria-pressed',i===j)})
+ q('h2').textContent=names[i];q('#info').textContent=times[i]+' · 48 kHz · '+(i%2?'Mono':'Stereo')
+ q('output').textContent='Selected '+(i+1)+' of 6 · '+names[i]
+ let d=''
+ for(let x=5;x<298;x+=4){const h=3+52*Math.abs(Math.sin(x*(i+1)*.017)*Math.cos(x*.37+i));d+='M'+x+' '+(61-h)+'v'+2*h}
+ q('svg').innerHTML='<path stroke="#efb8e0" stroke-width="2.6" d="'+d+'"/>'
+ if(focus)rows.children[i].focus()
+ report()
+}
+function report(){
+ q('a').href='data:text/plain;charset=utf-8,'+encodeURIComponent('Native verification plan / fictional archive\n'+names[selected]+' · '+density.value+' · '+(q('#body').hidden?'Minimized':app.classList.contains('wide')?'Maximized':'Normal')+'\nCheck selection after restore. Confirm visible keyboard focus, row names and arrow navigation. Compare long labels at 100% and 200% display scaling. Record native evidence and unresolved issues.')
+}
+density.onchange=()=>{app.classList.toggle('tight',!!density.selectedIndex);report()}
+function caption(b,text,symbol){b.title=text;b.setAttribute('aria-label',text+' preview');b.textContent=symbol}
+mini.onclick=()=>{const hidden=q('#body').hidden=!q('#body').hidden;caption(mini,hidden?'Restore':'Minimize',hidden?'↥':'−');maxi.disabled=hidden;if(!hidden)rows.children[selected].focus();report()}
+maxi.onclick=()=>{const wide=app.classList.toggle('wide');caption(maxi,wide?'Restore size':'Maximize',wide?'❐':'□');report()}
+choose(0)
+</script></html>
